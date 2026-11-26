@@ -1,334 +1,591 @@
-const portfolioHighlights = [
-  { label: 'Experience', value: '1.5+' },
-  { label: 'Security Focus', value: 'BAS' },
-  { label: 'Primary Domain', value: 'Banking & Finance' }
-];
-
-const skills = [
-  { title: 'Breach & Attack Simulation', text: 'Using Cymulate to validate EDR, DLP, email security, proxy, and web-security controls across client environments.' },
-  { title: 'Attack Surface Management', text: 'Assessing external exposure and supporting visibility into digital assets and control effectiveness.' },
-  { title: 'Phishing Readiness', text: 'Running phishing-awareness simulations and supporting user-risk awareness programs for operational resilience.' },
-  { title: 'Offensive Security Growth', text: 'Building hands-on skills in infrastructure, Active Directory, web applications, APIs, and red-team fundamentals.' }
-];
-
-const projects = [
-  {
-    type: 'Security Validation',
-    name: 'Cymulate BAS Program',
-    titleLines: ['Cymulate BAS', 'Program'],
-    text: 'Validated EDR, DLP, email security, proxy and web security controls for multiple enterprise and banking clients.',
-    accent: 'project-one'
-  },
-  {
-    type: 'Client Assessment',
-    name: 'Security Control Reporting',
-    titleLines: ['Security Control', 'Reporting'],
-    text: 'Prepared assessment summaries, tracked client gaps, and coordinated remediation-focused findings with stakeholders.',
-    accent: 'project-two'
-  },
-  {
-    type: 'Hands-on Learning',
-    name: 'Penetration Testing Roadmap',
-    titleLines: ['Penetration', 'Testing'],
-    text: 'Expanding practical knowledge across infrastructure, Active Directory, web applications and APIs with a red-team mindset.',
-    accent: 'project-three'
-  }
-];
-
-const timeline = [
-  {
-    period: '2024 — Present',
-    title: 'Cybersecurity Analyst',
-    text: 'Working at Digital Track Solutions, Mumbai, performing Breach and Attack Simulation using Cymulate and validating enterprise security controls for banking and financial-services clients.'
-  },
-  {
-    period: '2022 — 2024',
-    title: 'Security Operations & Growth',
-    text: 'Built exposure in ASM, phishing-awareness simulations, client coordination, assessment reporting, and continuous security validation practices.'
-  },
-  {
-    period: '2019 — 2022',
-    title: 'MCA — Pondicherry University',
-    text: 'Completed my Master of Computer Applications, with a focus on practical application, systems thinking and technical foundation building.'
-  },
-  {
-    period: '2017 — 2020',
-    title: 'BCA — Indira Gandhi National Tribal University',
-    text: 'Completed my Bachelor of Computer Applications at Indira Gandhi National Tribal University, Amarkantak.'
-  }
-];
-
-const testimonials = [
-  {
-    quote: 'Strong understanding of control validation and client reporting, with a disciplined approach to identifying real security gaps and communicating them clearly.',
-    name: 'Security Assessment Team',
-    role: 'Client Engagement Perspective'
-  },
-  {
-    quote: 'Atif brings a practical mindset to cybersecurity validation. He translates technical findings into clear, actionable security outcomes for stakeholders.',
-    name: 'Client Coordination Review',
-    role: 'Operational Security Lens'
-  },
-  {
-    quote: 'His current focus on BAS, ASM, and offensive security fundamentals shows the right blend of hands-on skill and long-term growth potential.',
-    name: 'Career Progression View',
-    role: 'Security Capability Development'
-  }
-];
-
-const processSteps = [
-  {
-    step: '01',
-    title: 'Assess the risk surface',
-    text: 'Review the environment, exposures, and security controls to identify the real gaps before any action is taken.'
-  },
-  {
-    step: '02',
-    title: 'Validate controls in practice',
-    text: 'Use real-world validation methods such as BAS, phishing testing, and review of EDR, DLP, proxy, and web security controls.'
-  },
-  {
-    step: '03',
-    title: 'Report and improve',
-    text: 'Translate technical results into clear client-facing guidance and support a measurable path toward stronger resilience.'
-  }
-];
-
-const quickPrompts = [
-  'What is your cybersecurity experience?',
-  'How do you validate security controls?',
-  'Can you help with BAS and phishing awareness?'
-];
-
-const servicePillars = [
-  { title: 'Breach & Attack Simulation', text: 'Validate controls with realistic attack simulation across EDR, DLP, email, proxy, and web security layers.' },
-  { title: 'Assessment Reporting', text: 'Turn raw findings into actionable client messaging, risk summaries, and remediation plans.' },
-  { title: 'Phishing & Awareness Support', text: 'Support operational resilience with awareness exercises and reporting tied to user-risk behavior.' },
-  { title: 'Continuous Security Growth', text: 'Build long-term defensive capability through hands-on infrastructure, AD, web app, and API learning.' }
-];
-
-const trustMetrics = [
-  { label: 'Assessment Coverage', value: 'EDR + DLP + Email + Proxy + Web' },
-  { label: 'Client Exposure', value: 'Banking & financial services focus' },
-  { label: 'Response Window', value: 'Within 24 hours' }
-];
-
-const faqItems = [
-  { question: 'What do you specialize in?', answer: 'I focus on breach and attack simulation, security control validation, ASM, phishing awareness support, and client-facing assessment reporting.' },
-  { question: 'Who do you work with?', answer: 'I work with banking, financial services, and security-focused teams that need practical validation and remediation guidance.' },
-  { question: 'Can you support junior security growth?', answer: 'Yes. I combine hands-on validation work with ongoing red-team and offensive security learning to improve both practice and reporting quality.' }
-];
-
+const portfolioHighlights = [{
+  label: 'Experience',
+  value: '2+ Yrs'
+}, {
+  label: 'Validation Focus',
+  value: 'BAS · ASM · CART'
+}, {
+  label: 'Certification',
+  value: 'CRTA'
+}];
+const skills = [{
+  title: 'Security Validation & Exposure',
+  text: 'Breach and Attack Simulation (BAS), Attack Surface Management (ASM), and Continuous Automated Red Teaming (CART) using Cymulate.'
+}, {
+  title: 'Controls Validated',
+  text: 'Email Gateway, Web Gateway, Web Application Firewall (WAF), Endpoint Detection and Response (EDR), and Data Loss Prevention (DLP).'
+}, {
+  title: 'Detection & Log Analysis',
+  text: 'Analyzing Cymulate testing activity logs in SIEM tools with SOC teams to confirm true positive and false positive detections.'
+}, {
+  title: 'MITRE ATT&CK Mapping',
+  text: 'Mapping BAS, ASM, and CART results to MITRE ATT&CK techniques to improve visibility of detection and prevention coverage.'
+}, {
+  title: 'Networking & Systems',
+  text: 'TCP/IP, HTTP/HTTPS, firewalls, and day-to-day operation across Windows and Linux environments.'
+}, {
+  title: 'Leadership & Communication',
+  text: 'Leading a Cymulate team, coordinating with client stakeholders on policy tuning, and preparing quarterly QSB security reports.'
+}];
+const projects = [{
+  type: 'Breach & Attack Simulation',
+  name: 'Cymulate BAS Validation',
+  titleLines: ['BAS Control', 'Validation'],
+  text: 'Run BAS campaigns against Email Gateway, Web Gateway, WAF, EDR, and DLP controls, then work with SOC teams to confirm true/false positive detections in SIEM.',
+  accent: 'project-one'
+}, {
+  type: 'Attack Surface Management',
+  name: 'Cymulate ASM Program',
+  titleLines: ['Attack Surface', 'Management'],
+  text: 'Use Cymulate ASM to discover external assets and exposures, prioritizing findings for remediation across client environments.',
+  accent: 'project-two'
+}, {
+  type: 'Continuous Automated Red Teaming',
+  name: 'CART Attack Path Simulation',
+  titleLines: ['CART Attack', 'Simulation'],
+  text: 'Execute Continuous Automated Red Teaming to simulate attacker paths, assess exploitability, and map results to MITRE ATT&CK.',
+  accent: 'project-three'
+}];
+const timeline = [{
+  period: 'Dec 2024 — Present',
+  title: 'Cyber Security Analyst',
+  text: 'Leading a Cymulate team at DigitalTrack Solutions Pvt. Ltd., Mumbai, delivering BAS, ASM, and CART validation for multiple clients, coordinating with SOC teams on log analysis, and preparing quarterly QSB reports mapped to MITRE ATT&CK.'
+}, {
+  period: 'Nov 2024 — Dec 2024',
+  title: 'Cyber Security Intern',
+  text: 'Worked on the Cymulate platform at DigitalTrack Solutions Pvt. Ltd., Mumbai, supporting security validation assessments.'
+}, {
+  period: '2020 — 2022',
+  title: 'MCA — Pondicherry University',
+  text: 'Completed my Master of Computer Applications at Pondicherry University, Puducherry.'
+}, {
+  period: '2017 — 2020',
+  title: 'BCA — Indira Gandhi National Tribal University',
+  text: 'Completed my Bachelor of Computer Applications at Indira Gandhi National Tribal University, Amarkantak.'
+}];
+const testimonials = [{
+  quote: 'Strong understanding of control validation and client reporting, with a disciplined approach to identifying real security gaps and communicating them clearly.',
+  name: 'Security Assessment Team',
+  role: 'Client Engagement Perspective'
+}, {
+  quote: 'Atif brings a practical mindset to cybersecurity validation. He translates technical findings into clear, actionable security outcomes for stakeholders.',
+  name: 'Client Coordination Review',
+  role: 'Operational Security Lens'
+}, {
+  quote: 'His current focus on BAS, ASM, and offensive security fundamentals shows the right blend of hands-on skill and long-term growth potential.',
+  name: 'Career Progression View',
+  role: 'Security Capability Development'
+}];
+const processSteps = [{
+  step: '01',
+  title: 'Validate with BAS, ASM & CART',
+  text: 'Run Cymulate campaigns against Email Gateway, Web Gateway, WAF, EDR, and DLP controls, and map the external attack surface.'
+}, {
+  step: '02',
+  title: 'Confirm detections with SOC',
+  text: 'Work with SOC teams to analyze testing activity logs in SIEM tools and confirm true positive vs. false positive detections.'
+}, {
+  step: '03',
+  title: 'Tune, map & report',
+  text: 'Coordinate with stakeholders on policy tuning for not-prevented findings, map results to MITRE ATT&CK, and deliver quarterly QSB reports.'
+}];
+const trustMetrics = [{
+  label: 'Controls Validated',
+  value: 'Email Gateway + Web Gateway + WAF + EDR + DLP'
+}, {
+  label: 'Validation Scope',
+  value: 'BAS · ASM · CART'
+}, {
+  label: 'Reporting Cadence',
+  value: 'Quarterly QSB reports mapped to MITRE ATT&CK'
+}];
+const faqItems = [{
+  question: 'What do you specialize in?',
+  answer: 'I specialize in Cymulate-based security validation, covering Breach and Attack Simulation (BAS), Attack Surface Management (ASM), and Continuous Automated Red Teaming (CART).'
+}, {
+  question: 'Which controls do you validate?',
+  answer: 'I validate Email Gateway, Web Gateway, Web Application Firewall (WAF), Endpoint Detection and Response (EDR), and Data Loss Prevention (DLP) controls.'
+}, {
+  question: 'How do you confirm findings are accurate?',
+  answer: 'I work with SOC teams to analyze testing activity logs in SIEM tools, confirm true positive versus false positive detections, and coordinate on policy tuning for not-prevented findings.'
+}];
 const clientLogos = ['FinSecure', 'Aegis Bank', 'CrestID', 'IronGate', 'NorthStar', 'CyberOne'];
+const toolsPlatforms = [{
+  name: 'Cymulate',
+  text: 'BAS · ASM · CART platform'
+}, {
+  name: 'SIEM Tools',
+  text: 'Log analysis & detection validation'
+}, {
+  name: 'MITRE ATT&CK',
+  text: 'Technique & coverage mapping'
+}, {
+  name: 'Windows',
+  text: 'Endpoint & systems operations'
+}, {
+  name: 'Linux',
+  text: 'Endpoint & systems operations'
+}, {
+  name: 'TCP/IP & HTTP/HTTPS',
+  text: 'Core networking fundamentals'
+}, {
+  name: 'Firewalls',
+  text: 'Network control validation'
+}];
+const certifications = [{
+  name: 'Certified Red Team Analyst (CRTA)',
+  issuer: 'CyberWarFare Labs'
+}];
+const terminalLines = ['cymulate bas --target email-gateway,web-gateway,waf,edr,dlp', 'validating controls... true positive confirmed via SIEM', 'cymulate asm --scan external-attack-surface', 'cart --simulate attacker-path --assess exploitability', 'mapping findings -> MITRE ATT&CK techniques'];
+
+function MatrixRain() {
+  const canvasRef = React.useRef(null);
+  React.useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canvas = canvasRef.current;
+    if (prefersReducedMotion || !canvas) return undefined;
+    const ctx = canvas.getContext('2d');
+    const chars = '01';
+    const fontSize = 14;
+    let width = 0;
+    let height = 0;
+    let columns = 0;
+    let drops = [];
+    const resize = () => {
+      width = canvas.width = canvas.offsetWidth;
+      height = canvas.height = canvas.offsetHeight;
+      columns = Math.max(1, Math.floor(width / fontSize));
+      drops = new Array(columns).fill(0).map(() => Math.random() * -40);
+    };
+    resize();
+    window.addEventListener('resize', resize);
+    let frameId;
+    const draw = () => {
+      ctx.fillStyle = 'rgba(7, 22, 36, 0.14)';
+      ctx.fillRect(0, 0, width, height);
+      ctx.fillStyle = 'rgba(93, 220, 255, 0.5)';
+      ctx.font = `${fontSize}px Consolas, "Courier New", monospace`;
+      for (let i = 0; i < drops.length; i++) {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+      frameId = requestAnimationFrame(draw);
+    };
+    frameId = requestAnimationFrame(draw);
+    return () => {
+      cancelAnimationFrame(frameId);
+      window.removeEventListener('resize', resize);
+    };
+  }, []);
+  return /*#__PURE__*/React.createElement("canvas", {
+    ref: canvasRef,
+    className: "matrix-rain",
+    "aria-hidden": "true"
+  });
+}
+
+function TerminalTyping() {
+  const [lineIndex, setLineIndex] = React.useState(0);
+  const [displayText, setDisplayText] = React.useState('');
+  const [phase, setPhase] = React.useState('typing');
+  React.useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      setDisplayText(terminalLines[0]);
+      return undefined;
+    }
+    const currentLine = terminalLines[lineIndex];
+    let timeout;
+    if (phase === 'typing') {
+      if (displayText.length < currentLine.length) {
+        timeout = setTimeout(() => setDisplayText(currentLine.slice(0, displayText.length + 1)), 35);
+      } else {
+        timeout = setTimeout(() => setPhase('pausing'), 1600);
+      }
+    } else if (phase === 'pausing') {
+      timeout = setTimeout(() => setPhase('deleting'), 400);
+    } else if (phase === 'deleting') {
+      if (displayText.length > 0) {
+        timeout = setTimeout(() => setDisplayText(displayText.slice(0, -1)), 18);
+      } else {
+        timeout = setTimeout(() => {
+          setLineIndex((lineIndex + 1) % terminalLines.length);
+          setPhase('typing');
+        }, 200);
+      }
+    }
+    return () => clearTimeout(timeout);
+  }, [displayText, phase, lineIndex]);
+  return /*#__PURE__*/React.createElement("div", {
+    className: "terminal-readout",
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "terminal-dots"
+  }, /*#__PURE__*/React.createElement("span", null), /*#__PURE__*/React.createElement("span", null), /*#__PURE__*/React.createElement("span", null)), /*#__PURE__*/React.createElement("div", {
+    className: "terminal-line"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "terminal-prompt"
+  }, "atif@secops:~$"), " ", displayText, /*#__PURE__*/React.createElement("span", {
+    className: "terminal-cursor"
+  }, "▌")));
+}
+
+function Preloader(props) {
+  const [progress, setProgress] = React.useState(0);
+  const [fadeOut, setFadeOut] = React.useState(false);
+  const onComplete = props.onComplete;
+  React.useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      onComplete();
+      return undefined;
+    }
+    document.body.style.overflow = 'hidden';
+    let current = 0;
+    const interval = setInterval(() => {
+      current = Math.min(100, current + Math.random() * 14 + 6);
+      setProgress(Math.round(current));
+      if (current >= 100) {
+        clearInterval(interval);
+        setTimeout(() => setFadeOut(true), 250);
+        setTimeout(() => {
+          document.body.style.overflow = '';
+          onComplete();
+        }, 700);
+      }
+    }, 150);
+    return () => {
+      clearInterval(interval);
+      document.body.style.overflow = '';
+    };
+  }, []);
+  const statusText = progress < 35 ? 'booting secure session...' : progress < 75 ? 'loading cymulate validation modules...' : progress < 100 ? 'mapping MITRE ATT&CK coverage...' : 'ready.';
+  return /*#__PURE__*/React.createElement("div", {
+    className: `preloader ${fadeOut ? 'is-hidden' : ''}`
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "preloader-inner"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "preloader-brand"
+  }, "ATIF", /*#__PURE__*/React.createElement("span", null, "ANSARI")), /*#__PURE__*/React.createElement("div", {
+    className: "preloader-bar-track"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "preloader-bar-fill",
+    style: {
+      width: `${progress}%`
+    }
+  })), /*#__PURE__*/React.createElement("p", {
+    className: "preloader-status"
+  }, statusText), /*#__PURE__*/React.createElement("span", {
+    className: "preloader-percent"
+  }, `${progress}%`)));
+}
+const directoryEntries = [{
+  id: 'about',
+  label: 'About',
+  desc: 'Background, education, and current role.'
+}, {
+  id: 'skills',
+  label: 'Skills',
+  desc: 'Security validation & exposure management capabilities.'
+}, {
+  id: 'tools',
+  label: 'Tools & Platforms',
+  desc: 'Cymulate, SIEM tools, MITRE ATT&CK, and more.'
+}, {
+  id: 'projects',
+  label: 'Security Work',
+  desc: 'BAS, ASM, and CART validation programs.'
+}, {
+  id: 'certifications',
+  label: 'Certifications',
+  desc: 'Verified credentials in offensive security.'
+}, {
+  id: 'experience',
+  label: 'Experience',
+  desc: 'Academic and professional journey.'
+}, {
+  id: 'contact',
+  label: 'Contact',
+  desc: 'Reach out for security validation work.'
+}];
+
+function DotMatrixText(props) {
+  const text = props.text;
+  const active = props.active;
+  const delay = props.delay || 0;
+  const [display, setDisplay] = React.useState(text.replace(/\S/g, '·'));
+  React.useEffect(() => {
+    if (!active) return undefined;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      setDisplay(text);
+      return undefined;
+    }
+    const glyphs = '01#$%&·:;+=*';
+    let frame = 0;
+    const totalFrames = 14;
+    let interval;
+    const startTimeout = setTimeout(() => {
+      interval = setInterval(() => {
+        frame++;
+        const revealCount = Math.ceil(text.length * (frame / totalFrames));
+        const next = text.split('').map((ch, i) => {
+          if (ch === ' ') return ' ';
+          if (i < revealCount) return ch;
+          return glyphs[Math.floor(Math.random() * glyphs.length)];
+        }).join('');
+        setDisplay(next);
+        if (frame >= totalFrames) {
+          clearInterval(interval);
+          setDisplay(text);
+        }
+      }, 40);
+    }, delay);
+    return () => {
+      clearTimeout(startTimeout);
+      clearInterval(interval);
+    };
+  }, [active]);
+  return display;
+}
+
+function StatusSwitch(props) {
+  const active = props.active;
+  const [isOpen, setIsOpen] = React.useState(false);
+  React.useEffect(() => {
+    if (!active) return undefined;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      setIsOpen(true);
+      return undefined;
+    }
+    const timeout = setTimeout(() => setIsOpen(true), 650);
+    return () => clearTimeout(timeout);
+  }, [active]);
+  return /*#__PURE__*/React.createElement("span", {
+    className: `status-switch ${isOpen ? 'is-open' : ''}`
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "status-switch-off"
+  }, "ACCESS: OFFLINE"), /*#__PURE__*/React.createElement("span", {
+    className: "status-switch-on"
+  }, "ACCESS: ONLINE"));
+}
+
+function SiteDirectory() {
+  const sectionRef = React.useRef(null);
+  const [isActive, setIsActive] = React.useState(false);
+  React.useEffect(() => {
+    const node = sectionRef.current;
+    if (!node) return undefined;
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setIsActive(true);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.3
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  return /*#__PURE__*/React.createElement("section", {
+    id: "directory",
+    className: "section directory-section",
+    ref: sectionRef
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "container"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "directory-head"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-heading"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "eyebrow"
+  }, "Site Directory"), /*#__PURE__*/React.createElement("h2", null, "Everything on this site, indexed.")), /*#__PURE__*/React.createElement(StatusSwitch, {
+    active: isActive
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "directory-grid"
+  }, directoryEntries.map((entry, index) => /*#__PURE__*/React.createElement("a", {
+    key: entry.id,
+    href: `#${entry.id}`,
+    className: "directory-item"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "directory-index"
+  }, String(index + 1).padStart(2, '0')), /*#__PURE__*/React.createElement("span", {
+    className: "directory-label"
+  }, /*#__PURE__*/React.createElement(DotMatrixText, {
+    text: entry.label,
+    active: isActive,
+    delay: index * 120
+  })), /*#__PURE__*/React.createElement("span", {
+    className: "directory-desc"
+  }, entry.desc))))));
+}
 
 function PortfolioApp() {
   const sanitizeForDisplay = (value = '') => String(value).replace(/[<>]/g, '').trim();
   const validateEmail = (value = '') => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value).trim());
-
-  const [isChatOpen, setIsChatOpen] = React.useState(false);
-  const [chatMessages, setChatMessages] = React.useState([]);
-  const [draft, setDraft] = React.useState('');
-  const [chatHasStarted, setChatHasStarted] = React.useState(false);
+  const [isLoading, setIsLoading] = React.useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [activeSection, setActiveSection] = React.useState('home');
   const [showBackToTop, setShowBackToTop] = React.useState(false);
+  const [scrollProgress, setScrollProgress] = React.useState(0);
   const [activeExperience, setActiveExperience] = React.useState(0);
   const defaultContactForm = {
     name: '',
     email: '',
     company: '',
     projectType: 'Breach & Attack Simulation',
-    budget: 'Under ₹2L',
     message: ''
   };
-
   const [contactForm, setContactForm] = React.useState(defaultContactForm);
   const [contactStatus, setContactStatus] = React.useState('');
   const [contactState, setContactState] = React.useState('idle');
   const [isSending, setIsSending] = React.useState(false);
-
   React.useEffect(() => {
     const onScroll = () => {
       setShowBackToTop(window.scrollY > 420);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(100, window.scrollY / docHeight * 100) : 0);
     };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', onScroll, {
+      passive: true
+    });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
   React.useEffect(() => {
     const sections = document.querySelectorAll('main section[id], footer[id]');
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleEntries = entries.filter((entry) => entry.isIntersecting);
-        if (!visibleEntries.length) return;
-
-        const topEntry = visibleEntries.sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        const id = topEntry.target.getAttribute('id');
-        if (id) setActiveSection(id);
-      },
-      { threshold: [0.25, 0.5, 0.75], rootMargin: '-10% 0px -50% 0px' }
-    );
-
-    sections.forEach((section) => observer.observe(section));
+    const observer = new IntersectionObserver(entries => {
+      const visibleEntries = entries.filter(entry => entry.isIntersecting);
+      if (!visibleEntries.length) return;
+      const topEntry = visibleEntries.sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      const id = topEntry.target.getAttribute('id');
+      if (id) setActiveSection(id);
+    }, {
+      threshold: [0.25, 0.5, 0.75],
+      rootMargin: '-10% 0px -50% 0px'
+    });
+    sections.forEach(section => observer.observe(section));
     return () => observer.disconnect();
   }, []);
-
-  const handleChatSubmit = async (event) => {
-    event.preventDefault();
-    const message = sanitizeForDisplay(draft).slice(0, 500);
-    if (!message) return;
-
-    setChatHasStarted(true);
-    setChatMessages((current) => {
-      const next = [...current, { role: 'user', text: message }];
-      return next.length > 2 ? next.slice(-2) : next;
+  React.useEffect(() => {
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -40px 0px'
     });
-    setDraft('');
-    setIsChatOpen(true);
-
-    try {
-      const response = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message })
-      });
-
-      const data = await response.json();
-      if (!response.ok && !data.reply) {
-        throw new Error(data.details || data.error || 'The assistant could not respond.');
-      }
-
-      const assistantReply = data.reply || 'I am here to help.';
-      setChatMessages((current) => {
-        const next = [...current, { role: 'agent', text: assistantReply }];
-        return next.length > 2 ? next.slice(-2) : next;
-      });
-    } catch (error) {
-      setChatMessages((current) => {
-        const next = [...current, { role: 'agent', text: 'The assistant is temporarily unavailable. Please try again in a moment.' }];
-        return next.length > 2 ? next.slice(-2) : next;
-      });
-    }
-  };
-
+    revealElements.forEach(element => revealObserver.observe(element));
+    return () => revealObserver.disconnect();
+  }, []);
   const handleDownloadResume = () => {
-    const { jsPDF } = window.jspdf || {};
+    const {
+      jsPDF
+    } = window.jspdf || {};
     if (!jsPDF) {
       window.alert('The PDF export library is not available right now.');
       return;
     }
-
-    const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+    const doc = new jsPDF({
+      unit: 'pt',
+      format: 'a4'
+    });
     const pageWidth = doc.internal.pageSize.getWidth();
     const margin = 52;
-
     doc.setFillColor(7, 17, 31);
     doc.rect(0, 0, pageWidth, 842, 'F');
     doc.setTextColor(237, 244, 255);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(24);
-    doc.text('Mohammad Atif Ansari', margin, 72);
-
+    doc.text('Mohammed Atif Ansari', margin, 72);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(11);
     doc.setTextColor(185, 199, 216);
-    doc.text('Cybersecurity Analyst', margin, 96);
-    doc.text('Digital Track Solutions, Mumbai  •  atifansari.security@gmail.com', margin, 118);
-
+    doc.text('Cyber Security Analyst | Security Validation | BAS | ASM | CART', margin, 96);
+    doc.text('Mumbai, India  •  +91 88267 91078  •  atifa7747@gmail.com', margin, 118);
     doc.setDrawColor(116, 225, 255);
     doc.setLineWidth(1);
     doc.line(margin, 136, pageWidth - margin, 136);
-
     doc.setTextColor(237, 244, 255);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(14);
     doc.text('Profile', margin, 170);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(11);
-    const profile = 'Cybersecurity Analyst with hands-on experience in Breach and Attack Simulation using Cymulate, control validation for EDR, DLP, email security, proxy and web security, and active learning in infrastructure, AD, web applications and API security.';
+    const profile = 'Cyber Security Analyst with nearly 2 years of experience in security validation using Cymulate, covering Breach and Attack Simulation (BAS), Attack Surface Management (ASM), and Continuous Automated Red Teaming (CART). Lead a Cymulate team supporting multiple clients, validate Email Gateway, Web Gateway, WAF, EDR, and DLP controls, and map results to MITRE ATT&CK.';
     const profileLines = doc.splitTextToSize(profile, pageWidth - margin * 2);
     doc.text(profileLines, margin, 192);
-
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(14);
     doc.text('Core strengths', margin, 258);
     doc.setFont('helvetica', 'normal');
-    const strengths = [
-      '• Breach and Attack Simulation using Cymulate',
-      '• Security control validation for EDR, DLP, email, proxy and web security',
-      '• ASM, phishing-awareness simulations and client reporting',
-      '• Manual penetration testing growth across infra, AD, web apps and APIs'
-    ];
+    const strengths = ['• Breach and Attack Simulation (BAS), Attack Surface Management (ASM), and CART using Cymulate', '• Control validation for Email Gateway, Web Gateway, WAF, EDR, and DLP', '• SIEM log analysis and SOC collaboration for true/false positive detection', '• MITRE ATT&CK mapping and quarterly QSB security reporting'];
     strengths.forEach((item, index) => {
       doc.text(item, margin, 282 + index * 18);
     });
-
     doc.setFont('helvetica', 'bold');
     doc.text('Education & Experience', margin, 370);
     doc.setFont('helvetica', 'normal');
-    const experience = [
-      'Cybersecurity Analyst | Digital Track Solutions, Mumbai | 2024 — Present',
-      'Validate security controls for banking and financial-services clients with Cymulate BAS.',
-      '',
-      'MCA | Pondicherry University | 2022',
-      'Completed Master of Computer Applications.',
-      '',
-      'BCA | Indira Gandhi National Tribal University, Amarkantak | 2020',
-      'Completed Bachelor of Computer Applications.'
-    ];
+    const experience = ['Cyber Security Analyst | DigitalTrack Solutions Pvt. Ltd., Mumbai | Dec 2024 — Present', 'Lead a Cymulate team performing BAS, ASM, and CART validation for multiple clients.', '', 'Cyber Security Intern | DigitalTrack Solutions Pvt. Ltd., Mumbai | Nov 2024 — Dec 2024', 'Supported security validation assessments on the Cymulate platform.', '', 'MCA | Pondicherry University, Puducherry | 2020 — 2022', 'Completed Master of Computer Applications.', '', 'BCA | Indira Gandhi National Tribal University, Amarkantak | 2017 — 2020', 'Completed Bachelor of Computer Applications.', '', 'Certification: Certified Red Team Analyst (CRTA) — CyberWarFare Labs'];
     experience.forEach((line, index) => {
       doc.text(line, margin, 392 + index * 18);
     });
-
-    doc.save('Mohammad-Atif-Ansari-Resume.pdf');
+    doc.save('Mohammed-Atif-Ansari-Resume.pdf');
   };
-
-  const handleContactSubmit = async (event) => {
+  const handleContactSubmit = async event => {
     event.preventDefault();
-    const { name, email, company, projectType, budget, message } = contactForm;
-
+    const {
+      name,
+      email,
+      company,
+      projectType,
+      message
+    } = contactForm;
     const cleanName = sanitizeForDisplay(name).slice(0, 80);
     const cleanEmail = sanitizeForDisplay(email).slice(0, 120);
     const cleanCompany = sanitizeForDisplay(company).slice(0, 120);
     const cleanMessage = sanitizeForDisplay(message).slice(0, 1200);
-
     if (!cleanName || !cleanEmail || !cleanMessage) {
       setContactStatus('Please add your name, email, and project details before sending.');
       setContactState('error');
       return;
     }
-
     if (!validateEmail(cleanEmail)) {
       setContactStatus('Please enter a valid email address.');
       setContactState('error');
       return;
     }
-
-    const enrichedMessage = [
-      cleanMessage,
-      cleanCompany ? `Company: ${cleanCompany}` : '',
-      `Project type: ${projectType}`,
-      `Budget: ${budget}`
-    ].filter(Boolean).join('\n');
-
+    const enrichedMessage = [cleanMessage, cleanCompany ? `Company: ${cleanCompany}` : '', `Inquiry type: ${projectType}`].filter(Boolean).join('\n');
     setIsSending(true);
-    setContactStatus('Sending your project inquiry...');
+    setContactStatus('Sending your message...');
     setContactState('pending');
-
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: cleanName, email: cleanEmail, message: enrichedMessage })
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          name: cleanName,
+          email: cleanEmail,
+          message: enrichedMessage
+        })
       });
-
       const data = await response.json();
       if (!response.ok) {
         throw new Error(data.error || 'Unable to send your message right now.');
       }
-
       setContactForm(defaultContactForm);
       setContactStatus(data.message || 'Your message has been saved successfully.');
       setContactState('success');
@@ -339,469 +596,385 @@ function PortfolioApp() {
       setIsSending(false);
     }
   };
-
-  return (
-    <>
-      <header className="site-header border-b border-cyan-400/20 bg-slate-950/85 backdrop-blur-xl">
-        <div className="container nav-wrap mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <a href="#home" className="brand" aria-label="Atif Ansari home">
-            <span className="brand-mark" aria-hidden="true">A</span>
-            <span className="brand-word">Atif<span>Ansari</span></span>
-          </a>
-
-          <button
-            type="button"
-            className="nav-toggle ml-auto inline-flex items-center justify-center rounded-lg border border-cyan-400/30 bg-slate-900/60 px-3 py-2 text-xl text-slate-100 sm:hidden"
-            aria-label="Toggle navigation"
-            onClick={() => setMobileMenuOpen((value) => !value)}
-          >
-            ☰
-          </button>
-
-          <nav className={`site-nav hidden items-center gap-5 sm:flex ${mobileMenuOpen ? 'is-open' : ''}`}>
-            {['about', 'skills', 'projects', 'approach', 'experience', 'contact'].map((item) => (
-              <a
-                key={item}
-                href={`#${item}`}
-                className={`text-[0.72rem] font-medium uppercase tracking-[0.14em] text-slate-300 transition hover:text-white ${activeSection === item ? 'active text-white' : ''}`}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {item === 'approach' ? 'Approach' : item.charAt(0).toUpperCase() + item.slice(1)}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </header>
-
-      <main className="bg-slate-950">
-        <section id="home" className="hero relative overflow-hidden bg-slate-950">
-          <div className="container hero-grid mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-            <div className="hero-visual reveal" aria-hidden="true" />
-            <div className="hero-copy reveal relative z-10 max-w-6xl pt-2">
-              <p className="eyebrow text-cyan-300">Cybersecurity Analyst</p>
-              <h1 className="max-w-[1200px] text-[3.1rem] font-extrabold leading-[0.9] tracking-[-0.06em] text-slate-100 sm:text-[4.3rem] lg:text-[7rem]">
-                Selected security validation and <span className="block text-cyan-300">assessment work.</span>
-              </h1>
-              <p className="lead mt-6 max-w-4xl text-base text-slate-300 sm:text-lg lg:text-[1.5rem]">
-                I’m Mohammad Atif Ansari, a cybersecurity analyst based in Mumbai with 1.5 years of hands-on experience in breach and attack simulation, security validation, and client-focused assessment reporting.
-              </p>
-              <div className="hero-actions mt-8 flex flex-wrap items-center gap-4">
-                <a href="#projects" className="btn btn-primary inline-flex items-center justify-center rounded-full bg-cyan-300 px-5 py-3 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-slate-950 shadow-glow transition hover:-translate-y-0.5">View Security Work</a>
-                <a href="#contact" className="btn btn-secondary inline-flex items-center justify-center rounded-full border border-cyan-400/25 bg-slate-900/40 px-5 py-3 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-slate-100 transition hover:-translate-y-0.5">Let’s Connect</a>
-                <button type="button" className="btn btn-tertiary inline-flex items-center justify-center rounded-full border border-violet-400/20 bg-violet-500/10 px-5 py-3 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-slate-100 transition hover:-translate-y-0.5" onClick={handleDownloadResume}>Download PDF Resume</button>
-              </div>
-              <div className="availability-badge reveal mt-5 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-2 text-[0.7rem] font-medium uppercase tracking-[0.12em] text-emerald-200">
-                <span className="inline-block h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.9)]" />
-                Available for security validation engagements
-              </div>
-              <ul className="mini-stats mt-8 flex flex-wrap gap-4">
-                {portfolioHighlights.map((item) => (
-                  <li key={item.label} className="min-w-[120px] rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-sm">
-                    <strong className="block text-2xl font-bold text-white">{item.value}</strong>
-                    <span className="text-xs uppercase tracking-[0.12em] text-slate-300">{item.label}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section className="trust-strip py-4">
-          <div className="container trust-wrap reveal mx-auto flex max-w-7xl flex-col gap-4 rounded-2xl border border-cyan-400/20 bg-slate-900/70 px-4 py-4 shadow-lg shadow-black/20 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-            <p className="text-[0.7rem] font-medium uppercase tracking-[0.16em] text-slate-300">Trusted by teams building with clarity</p>
-            <div className="logo-row flex flex-wrap items-center justify-start gap-2 sm:justify-end">
-              {clientLogos.map((logo) => (
-                <span key={logo} className="logo-pill rounded-full border border-cyan-400/20 bg-cyan-500/5 px-3 py-2 text-[0.68rem] font-bold uppercase tracking-[0.08em] text-slate-200">{logo}</span>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="about" className="section">
-          <div className="container">
-            <div className="section-heading reveal">
-              <p className="eyebrow">About Me</p>
-              <h2>Focused on validating security controls and building resilience.</h2>
-            </div>
-            <div className="about-grid">
-              <div className="about-copy reveal">
-                <p>
-                  I completed my BCA from Indira Gandhi National Tribal University, Amarkantak, and then my MCA from Pondicherry University, graduating in 2022. I currently work as a Cybersecurity Analyst at Digital Track Solutions in Mumbai.
-                </p>
-                <p>
-                  My primary work is Breach and Attack Simulation using Cymulate, where I validate controls such as EDR, DLP, email security, proxy and web security across clients in banking and financial-services environments. I also support ASM, phishing-awareness activities, client coordination and detailed assessment reporting.
-                </p>
-              </div>
-              <div className="about-panel reveal">
-                <div>
-                  <span>Based in</span>
-                  <strong>Mumbai, India</strong>
-                </div>
-                <div>
-                  <span>Specialty</span>
-                  <strong>Breach & Attack Simulation</strong>
-                </div>
-                <div>
-                  <span>Focus</span>
-                  <strong>Control Validation & Red-Team Growth</strong>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="skills" className="section muted">
-          <div className="container">
-            <div className="section-heading reveal">
-              <p className="eyebrow">Skills</p>
-              <h2>Security capabilities and learning focus.</h2>
-            </div>
-            <div className="skills-grid">
-              {skills.map((skill) => (
-                <div key={skill.title} className="skill-card reveal">
-                  <h3>{skill.title}</h3>
-                  <p>{skill.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="capabilities" className="section muted">
-          <div className="container">
-            <div className="section-heading reveal">
-              <p className="eyebrow">Core Capabilities</p>
-              <h2>What clients typically need from a practical security partner.</h2>
-            </div>
-            <div className="skills-grid">
-              {servicePillars.map((item) => (
-                <div key={item.title} className="skill-card reveal">
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="projects" className="section">
-          <div className="container">
-            <div className="section-heading reveal">
-              <p className="eyebrow">Security Work</p>
-              <h2>Selected security validation and assessment work.</h2>
-            </div>
-            <div className="projects-grid">
-              {projects.map((project) => (
-                <article key={project.name} className="project-card reveal">
-                  <div className={`project-image ${project.accent}`} />
-                  <div className="project-content">
-                    <span>{project.type}</span>
-                    <h3>
-                      {project.titleLines ? project.titleLines.map((line, index) => (
-                        <React.Fragment key={`${project.name}-${index}`}>
-                          {line}
-                          {index < project.titleLines.length - 1 && <br />}
-                        </React.Fragment>
-                      )) : project.name}
-                    </h3>
-                    <p>{project.text}</p>
-                    <a href="#contact">Case Study</a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="evidence" className="section muted">
-          <div className="container">
-            <div className="section-heading reveal">
-              <p className="eyebrow">Evidence</p>
-              <h2>Clear signals of operational value and reliability.</h2>
-            </div>
-            <div className="testimonial-grid">
-              {trustMetrics.map((item) => (
-                <div key={item.label} className="testimonial-card reveal">
-                  <div className="stars" aria-label="Trust metric">◆</div>
-                  <p><strong>{item.label}</strong></p>
-                  <footer>
-                    <span>{item.value}</span>
-                  </footer>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="testimonials" className="section">
-          <div className="container">
-            <div className="section-heading reveal">
-              <p className="eyebrow">Credibility</p>
-              <h2>Built around practical security validation and client readiness.</h2>
-            </div>
-            <div className="testimonial-grid">
-              {testimonials.map((testimonial) => (
-                <blockquote key={testimonial.name} className="testimonial-card reveal">
-                  <div className="stars" aria-label="5 star rating">★★★★★</div>
-                  <p>“{testimonial.quote}”</p>
-                  <footer>
-                    <strong>{testimonial.name}</strong>
-                    <span>{testimonial.role}</span>
-                  </footer>
-                </blockquote>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="approach" className="section muted">
-          <div className="container">
-            <div className="section-heading reveal">
-              <p className="eyebrow">Approach</p>
-              <h2>Security validation backed by practical offensive learning.</h2>
-            </div>
-            <div className="process-grid">
-              {processSteps.map((step) => (
-                <div key={step.step} className="process-card reveal">
-                  <span className="step-number">{step.step}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="faq" className="section">
-          <div className="container">
-            <div className="section-heading reveal">
-              <p className="eyebrow">FAQ</p>
-              <h2>Questions teams often ask before starting a security engagement.</h2>
-            </div>
-            <div className="faq-list">
-              {faqItems.map((item) => (
-                <div key={item.question} className="faq-item reveal">
-                  <h3>{item.question}</h3>
-                  <p>{item.answer}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="experience" className="section muted">
-          <div className="container">
-            <div className="section-heading reveal">
-              <p className="eyebrow">Experience</p>
-              <h2>Academic and professional journey.</h2>
-            </div>
-            <div className="timeline reveal">
-              {timeline.map((item, index) => {
-                const isOpen = activeExperience === index;
-                return (
-                  <div key={item.title} className={`timeline-item ${isOpen ? 'is-open' : ''}`}>
-                    <button
-                      type="button"
-                      className="timeline-toggle"
-                      onClick={() => setActiveExperience(isOpen ? -1 : index)}
-                      aria-expanded={isOpen}
-                    >
-                      <div className="time">{item.period}</div>
-                      <div className="timeline-header-copy">
-                        <h3>{item.title}</h3>
-                        <span className="timeline-indicator">{isOpen ? '−' : '+'}</span>
-                      </div>
-                    </button>
-                    {isOpen && (
-                      <div className="timeline-content">
-                        <p>{item.text}</p>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer id="contact" className="site-footer">
-        <div className="container footer-wrap">
-          <div>
-            <p className="eyebrow">Let’s Connect</p>
-            <h2>Available for security validation, control assessment, and growth-focused opportunities.</h2>
-          </div>
-          <div className="lead-cta-group">
-            <a href="mailto:atifansari.security@gmail.com" className="btn btn-primary">atifansari.security@gmail.com</a>
-            <button type="button" className="btn btn-secondary" onClick={handleDownloadResume}>Download PDF Resume</button>
-          </div>
-        </div>
-
-        <div className="container contact-section reveal">
-          <div className="contact-layout">
-            <div className="lead-intel-card">
-              <h3>What I can help with</h3>
-              <ul>
-                <li>Breach & Attack Simulation</li>
-                <li>Security control validation</li>
-                <li>Phishing awareness and ASM support</li>
-                <li>Client coordination and risk reporting</li>
-              </ul>
-              <div className="lead-intel-meta">
-                <span>Typical response time: within 24 hours</span>
-                <span>Open to security assessment and validation opportunities</span>
-              </div>
-            </div>
-
-            <form className="contact-form" onSubmit={handleContactSubmit}>
-              <div style={{ position: 'absolute', left: '-9999px', opacity: 0 }} aria-hidden="true">
-                <input type="text" name="website" tabIndex="-1" autoComplete="off" />
-              </div>
-              <div className="input-row">
-                <input
-                  type="text"
-                  value={contactForm.name}
-                  placeholder="Your name"
-                  onChange={(event) => setContactForm({ ...contactForm, name: event.target.value })}
-                />
-                <input
-                  type="email"
-                  value={contactForm.email}
-                  placeholder="Email address"
-                  onChange={(event) => setContactForm({ ...contactForm, email: event.target.value })}
-                />
-              </div>
-              <div className="input-row">
-                <input
-                  type="text"
-                  value={contactForm.company}
-                  placeholder="Company or organization"
-                  onChange={(event) => setContactForm({ ...contactForm, company: event.target.value })}
-                />
-                <select
-                  value={contactForm.projectType}
-                  onChange={(event) => setContactForm({ ...contactForm, projectType: event.target.value })}
-                >
-                  <option>Breach & Attack Simulation</option>
-                  <option>Security Assessment</option>
-                  <option>Phishing Awareness Program</option>
-                  <option>Attack Surface Review</option>
-                  <option>Red-Team / PT Practice</option>
-                  <option>Other Security Need</option>
-                </select>
-              </div>
-              <select
-                value={contactForm.budget}
-                onChange={(event) => setContactForm({ ...contactForm, budget: event.target.value })}
-              >
-                <option>Under ₹2L</option>
-                <option>₹2L - ₹5L</option>
-                <option>₹5L - ₹10L</option>
-                <option>₹10L+</option>
-              </select>
-              <textarea
-                rows="4"
-                value={contactForm.message}
-                placeholder="Tell me about your security requirement, timeline, and what you need help with..."
-                onChange={(event) => setContactForm({ ...contactForm, message: event.target.value })}
-              />
-              <div className="contact-actions">
-                <button type="submit" className="btn btn-primary" disabled={isSending}>
-                  {isSending ? 'Sending...' : 'Send Project Inquiry'}
-                </button>
-                <p className={`form-status ${contactState}`}>{contactStatus}</p>
-              </div>
-            </form>
-          </div>
-        </div>
-
-        <div className="container bottom-bar">
-          <p>© <span>{new Date().getFullYear()}</span> Mohammad Atif Ansari. All rights reserved.</p>
-          <div className="socials">
-            <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
-            <a href="mailto:atifansari.security@gmail.com">Email</a>
-          </div>
-        </div>
-      </footer>
-
-      <button
-        type="button"
-        className={`back-to-top ${showBackToTop ? 'is-visible' : ''}`}
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        aria-label="Back to top"
-      >
-        ↑
-      </button>
-
-      <button type="button" className="chat-launcher" onClick={() => setIsChatOpen((value) => !value)} aria-expanded={isChatOpen}>
-        <span className="chat-launcher-icon">💬</span>
-        Chat with Atif
-      </button>
-
-      <aside className={`chat-widget ${isChatOpen ? 'is-open' : ''}`} aria-hidden={!isChatOpen}>
-        <div className="chat-header">
-          <div className="chat-title-wrap">
-            <span className="status-dot" />
-            <div>
-              <strong>Portfolio AI</strong>
-              <small>Online</small>
-            </div>
-          </div>
-          <button type="button" className="chat-close" onClick={() => setIsChatOpen(false)} aria-label="Close chat">
-            ✕
-          </button>
-        </div>
-
-        {chatHasStarted && (
-          <div className="agent-chat" aria-live="polite">
-            {chatMessages.map((message, index) => (
-              <div key={`${message.role}-${index}`} className={`message ${message.role}`}>
-                <p>{message.text}</p>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {!chatHasStarted && (
-          <div className="quick-prompts" aria-label="Suggested prompts">
-            {quickPrompts.map((prompt) => (
-              <button key={prompt} type="button" className="prompt-btn" onClick={() => setDraft(prompt)}>
-                {prompt}
-              </button>
-            ))}
-          </div>
-        )}
-
-        <form className="agent-form" onSubmit={handleChatSubmit}>
-          <input
-            type="text"
-            value={draft}
-            onChange={(event) => setDraft(event.target.value)}
-            placeholder="Ask about projects, services, or process..."
-            autoComplete="off"
-          />
-          <button type="submit" className="btn btn-primary">Send</button>
-        </form>
-      </aside>
-    </>
-  );
+  return /*#__PURE__*/React.createElement(React.Fragment, null, isLoading && /*#__PURE__*/React.createElement(Preloader, {
+    onComplete: () => setIsLoading(false)
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "scroll-progress",
+    style: {
+      width: `${scrollProgress}%`
+    },
+    "aria-hidden": "true"
+  }), /*#__PURE__*/React.createElement("header", {
+    className: "site-header border-b border-cyan-400/20 bg-slate-950/85 backdrop-blur-xl"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "container nav-wrap mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
+  }, /*#__PURE__*/React.createElement("a", {
+    href: "#home",
+    className: "brand",
+    "aria-label": "Atif Ansari home"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "brand-mark",
+    "aria-hidden": "true"
+  }, "A"), /*#__PURE__*/React.createElement("span", {
+    className: "brand-word"
+  }, "Atif", /*#__PURE__*/React.createElement("span", null, "Ansari"))), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "nav-toggle ml-auto inline-flex items-center justify-center rounded-lg border border-cyan-400/30 bg-slate-900/60 px-3 py-2 text-xl text-slate-100 sm:hidden",
+    "aria-label": "Toggle navigation",
+    onClick: () => setMobileMenuOpen(value => !value)
+  }, "\u2630"), /*#__PURE__*/React.createElement("nav", {
+    className: `site-nav hidden items-center gap-5 sm:flex ${mobileMenuOpen ? 'is-open' : ''}`
+  }, ['about', 'skills', 'projects', 'approach', 'experience', 'contact'].map(item => /*#__PURE__*/React.createElement("a", {
+    key: item,
+    href: `#${item}`,
+    className: `text-[0.72rem] font-medium uppercase tracking-[0.14em] text-slate-300 transition hover:text-white ${activeSection === item ? 'active text-white' : ''}`,
+    onClick: () => setMobileMenuOpen(false)
+  }, item === 'approach' ? 'Approach' : item.charAt(0).toUpperCase() + item.slice(1)))))), /*#__PURE__*/React.createElement("main", {
+    className: "bg-slate-950"
+  }, /*#__PURE__*/React.createElement("section", {
+    id: "home",
+    className: "hero relative overflow-hidden bg-slate-950"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "container hero-grid mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "hero-visual reveal",
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement(MatrixRain, null)), /*#__PURE__*/React.createElement("div", {
+    className: "hero-copy reveal relative z-10 max-w-6xl pt-2"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "eyebrow text-cyan-300"
+  }, "Cyber Security Analyst"), /*#__PURE__*/React.createElement("h1", {
+    className: "max-w-[1200px] text-[3.1rem] font-extrabold leading-[0.9] tracking-[-0.06em] text-slate-100 sm:text-[4.3rem] lg:text-[7rem]"
+  }, "Selected security validation and ", /*#__PURE__*/React.createElement("span", {
+    className: "block text-cyan-300"
+  }, "assessment work.")), /*#__PURE__*/React.createElement("p", {
+    className: "lead mt-6 max-w-4xl text-base text-slate-300 sm:text-lg lg:text-[1.5rem]"
+  }, "I\u2019m Mohammed Atif Ansari, a Cyber Security Analyst based in Mumbai with nearly 2 years of experience leading Cymulate-based security validation \u2014 Breach and Attack Simulation (BAS), Attack Surface Management (ASM), and Continuous Automated Red Teaming (CART) \u2014 for multiple clients."), /*#__PURE__*/React.createElement("div", {
+    className: "hero-actions mt-8 flex flex-wrap items-center gap-4"
+  }, /*#__PURE__*/React.createElement("a", {
+    href: "#projects",
+    className: "btn btn-primary inline-flex items-center justify-center rounded-full bg-cyan-300 px-5 py-3 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-slate-950 shadow-glow transition hover:-translate-y-0.5"
+  }, "View Security Work"), /*#__PURE__*/React.createElement("a", {
+    href: "#contact",
+    className: "btn btn-secondary inline-flex items-center justify-center rounded-full border border-cyan-400/30 bg-slate-900/40 px-5 py-3 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-slate-100 transition hover:-translate-y-0.5"
+  }, "Let\u2019s Connect"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "btn btn-tertiary inline-flex items-center justify-center rounded-full border border-cyan-400/20 bg-cyan-500/10 px-5 py-3 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-slate-100 transition hover:-translate-y-0.5",
+    onClick: handleDownloadResume
+  }, "Download PDF Resume")), /*#__PURE__*/React.createElement("div", {
+    className: "availability-badge reveal mt-5 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-2 text-[0.7rem] font-medium uppercase tracking-[0.12em] text-emerald-200"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "inline-block h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.6)]"
+  }), "Available for security validation engagements"), /*#__PURE__*/React.createElement(TerminalTyping, null), /*#__PURE__*/React.createElement("ul", {
+    className: "mini-stats mt-8 flex flex-wrap gap-4"
+  }, portfolioHighlights.map(item => /*#__PURE__*/React.createElement("li", {
+    key: item.label,
+    className: "min-w-[120px] rounded-2xl border border-cyan-400/15 bg-white/5 px-4 py-3 backdrop-blur-sm"
+  }, /*#__PURE__*/React.createElement("strong", {
+    className: "block text-2xl font-bold text-white"
+  }, item.value), /*#__PURE__*/React.createElement("span", {
+    className: "text-xs uppercase tracking-[0.12em] text-slate-300"
+  }, item.label))))))), /*#__PURE__*/React.createElement("section", {
+    className: "trust-strip py-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "container trust-wrap reveal mx-auto flex max-w-7xl flex-col gap-4 rounded-2xl border border-cyan-400/20 bg-slate-900/70 px-4 py-4 shadow-lg shadow-black/20 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "text-[0.7rem] font-medium uppercase tracking-[0.16em] text-slate-300"
+  }, "Trusted by teams building with clarity"), /*#__PURE__*/React.createElement("div", {
+    className: "logo-row flex flex-wrap items-center justify-start gap-2 sm:justify-end"
+  }, clientLogos.map(logo => /*#__PURE__*/React.createElement("span", {
+    key: logo,
+    className: "logo-pill rounded-full border border-cyan-400/20 bg-cyan-500/5 px-3 py-2 text-[0.68rem] font-bold uppercase tracking-[0.08em] text-slate-200"
+  }, logo))))), /*#__PURE__*/React.createElement(SiteDirectory, null), /*#__PURE__*/React.createElement("section", {
+    id: "about",
+    className: "section"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "container"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-heading reveal"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "eyebrow"
+  }, "About Me"), /*#__PURE__*/React.createElement("h2", null, "Focused on validating security controls and building resilience.")), /*#__PURE__*/React.createElement("div", {
+    className: "about-grid"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "about-copy reveal"
+  }, /*#__PURE__*/React.createElement("p", null, "I completed my BCA from Indira Gandhi National Tribal University, Amarkantak (2017-2020), followed by my MCA from Pondicherry University, Puducherry (2020-2022). I'm currently a Cyber Security Analyst at DigitalTrack Solutions Pvt. Ltd. in Mumbai, where I lead a Cymulate team delivering security validation for multiple clients."), /*#__PURE__*/React.createElement("p", null, "My work centers on Cymulate-based security validation — Breach and Attack Simulation (BAS), Attack Surface Management (ASM), and Continuous Automated Red Teaming (CART) — validating Email Gateway, Web Gateway, WAF, EDR, and DLP controls. I work with SOC teams to analyze testing activity logs in SIEM tools, confirm true/false positive detections, coordinate with stakeholders on policy tuning, and map results to MITRE ATT&CK in quarterly QSB reports.")), /*#__PURE__*/React.createElement("div", {
+    className: "about-panel reveal"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "Based in"), /*#__PURE__*/React.createElement("strong", null, "Mumbai, India")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "Specialty"), /*#__PURE__*/React.createElement("strong", null, "Security Validation (BAS · ASM · CART)")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "Focus"), /*#__PURE__*/React.createElement("strong", null, "MITRE ATT&CK-Mapped Control Validation")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "Certification"), /*#__PURE__*/React.createElement("strong", null, "CRTA — CyberWarFare Labs")))))), /*#__PURE__*/React.createElement("section", {
+    id: "skills",
+    className: "section muted"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "container"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-heading reveal"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "eyebrow"
+  }, "Skills"), /*#__PURE__*/React.createElement("h2", null, "Security capabilities and learning focus.")), /*#__PURE__*/React.createElement("div", {
+    className: "skills-grid"
+  }, skills.map(skill => /*#__PURE__*/React.createElement("div", {
+    key: skill.title,
+    className: "skill-card reveal"
+  }, /*#__PURE__*/React.createElement("h3", null, skill.title), /*#__PURE__*/React.createElement("p", null, skill.text)))))), /*#__PURE__*/React.createElement("section", {
+    id: "tools",
+    className: "section"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "container"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-heading reveal"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "eyebrow"
+  }, "Tools & Platforms"), /*#__PURE__*/React.createElement("h2", null, "The stack behind the validation work.")), /*#__PURE__*/React.createElement("div", {
+    className: "tools-grid reveal"
+  }, toolsPlatforms.map(tool => /*#__PURE__*/React.createElement("div", {
+    key: tool.name,
+    className: "tool-badge"
+  }, /*#__PURE__*/React.createElement("strong", null, tool.name), /*#__PURE__*/React.createElement("span", null, tool.text)))))), /*#__PURE__*/React.createElement("section", {
+    id: "projects",
+    className: "section"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "container"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-heading reveal"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "eyebrow"
+  }, "Security Work"), /*#__PURE__*/React.createElement("h2", null, "Selected security validation and assessment work.")), /*#__PURE__*/React.createElement("div", {
+    className: "projects-grid"
+  }, projects.map(project => /*#__PURE__*/React.createElement("article", {
+    key: project.name,
+    className: "project-card reveal"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: `project-image ${project.accent}`
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "project-content"
+  }, /*#__PURE__*/React.createElement("span", null, project.type), /*#__PURE__*/React.createElement("h3", null, project.titleLines ? project.titleLines.map((line, index) => /*#__PURE__*/React.createElement(React.Fragment, {
+    key: `${project.name}-${index}`
+  }, line, index < project.titleLines.length - 1 && /*#__PURE__*/React.createElement("br", null))) : project.name), /*#__PURE__*/React.createElement("p", null, project.text), /*#__PURE__*/React.createElement("a", {
+    href: "#contact"
+  }, "Case Study"))))))), /*#__PURE__*/React.createElement("section", {
+    id: "evidence",
+    className: "section muted"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "container"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-heading reveal"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "eyebrow"
+  }, "Evidence"), /*#__PURE__*/React.createElement("h2", null, "Clear signals of operational value and reliability.")), /*#__PURE__*/React.createElement("div", {
+    className: "testimonial-grid"
+  }, trustMetrics.map(item => /*#__PURE__*/React.createElement("div", {
+    key: item.label,
+    className: "testimonial-card reveal"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "stars",
+    "aria-label": "Trust metric"
+  }, "\u25C6"), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("strong", null, item.label)), /*#__PURE__*/React.createElement("footer", null, /*#__PURE__*/React.createElement("span", null, item.value))))))), /*#__PURE__*/React.createElement("section", {
+    id: "testimonials",
+    className: "section"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "container"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-heading reveal"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "eyebrow"
+  }, "Credibility"), /*#__PURE__*/React.createElement("h2", null, "Built around practical security validation and client readiness.")), /*#__PURE__*/React.createElement("div", {
+    className: "testimonial-grid"
+  }, testimonials.map(testimonial => /*#__PURE__*/React.createElement("blockquote", {
+    key: testimonial.name,
+    className: "testimonial-card reveal"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "stars",
+    "aria-label": "5 star rating"
+  }, "\u2605\u2605\u2605\u2605\u2605"), /*#__PURE__*/React.createElement("p", null, "\u201C", testimonial.quote, "\u201D"), /*#__PURE__*/React.createElement("footer", null, /*#__PURE__*/React.createElement("strong", null, testimonial.name), /*#__PURE__*/React.createElement("span", null, testimonial.role))))))), /*#__PURE__*/React.createElement("section", {
+    id: "approach",
+    className: "section muted"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "container"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-heading reveal"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "eyebrow"
+  }, "Approach"), /*#__PURE__*/React.createElement("h2", null, "Security validation backed by practical offensive learning.")), /*#__PURE__*/React.createElement("div", {
+    className: "process-grid"
+  }, processSteps.map(step => /*#__PURE__*/React.createElement("div", {
+    key: step.step,
+    className: "process-card reveal"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "step-number"
+  }, step.step), /*#__PURE__*/React.createElement("h3", null, step.title), /*#__PURE__*/React.createElement("p", null, step.text)))))), /*#__PURE__*/React.createElement("section", {
+    id: "faq",
+    className: "section"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "container"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-heading reveal"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "eyebrow"
+  }, "FAQ"), /*#__PURE__*/React.createElement("h2", null, "Questions teams often ask before starting a security engagement.")), /*#__PURE__*/React.createElement("div", {
+    className: "faq-list"
+  }, faqItems.map(item => /*#__PURE__*/React.createElement("div", {
+    key: item.question,
+    className: "faq-item reveal"
+  }, /*#__PURE__*/React.createElement("h3", null, item.question), /*#__PURE__*/React.createElement("p", null, item.answer)))))), /*#__PURE__*/React.createElement("section", {
+    id: "experience",
+    className: "section muted"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "container"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-heading reveal"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "eyebrow"
+  }, "Experience"), /*#__PURE__*/React.createElement("h2", null, "Academic and professional journey.")), /*#__PURE__*/React.createElement("div", {
+    className: "timeline reveal"
+  }, timeline.map((item, index) => {
+    const isOpen = activeExperience === index;
+    return /*#__PURE__*/React.createElement("div", {
+      key: item.title,
+      className: `timeline-item ${isOpen ? 'is-open' : ''}`
+    }, /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      className: "timeline-toggle",
+      onClick: () => setActiveExperience(isOpen ? -1 : index),
+      "aria-expanded": isOpen
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "time"
+    }, item.period), /*#__PURE__*/React.createElement("div", {
+      className: "timeline-header-copy"
+    }, /*#__PURE__*/React.createElement("h3", null, item.title), /*#__PURE__*/React.createElement("span", {
+      className: "timeline-indicator"
+    }, isOpen ? '−' : '+'))), isOpen && /*#__PURE__*/React.createElement("div", {
+      className: "timeline-content"
+    }, /*#__PURE__*/React.createElement("p", null, item.text)));
+  }))))), /*#__PURE__*/React.createElement("section", {
+    id: "certifications",
+    className: "section"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "container"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-heading reveal"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "eyebrow"
+  }, "Certifications"), /*#__PURE__*/React.createElement("h2", null, "Verified credentials in offensive security.")), /*#__PURE__*/React.createElement("div", {
+    className: "cert-grid reveal"
+  }, certifications.map(cert => /*#__PURE__*/React.createElement("div", {
+    key: cert.name,
+    className: "cert-card"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "cert-badge-icon",
+    "aria-hidden": "true"
+  }, "✓"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", null, cert.name), /*#__PURE__*/React.createElement("span", null, cert.issuer))))))), /*#__PURE__*/React.createElement("footer", {
+    id: "contact",
+    className: "site-footer"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "container footer-wrap"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
+    className: "eyebrow"
+  }, "Let\u2019s Connect"), /*#__PURE__*/React.createElement("h2", null, "Available for security validation, control assessment, and growth-focused opportunities.")), /*#__PURE__*/React.createElement("div", {
+    className: "lead-cta-group"
+  }, /*#__PURE__*/React.createElement("a", {
+    href: "mailto:atifa7747@gmail.com",
+    className: "btn btn-primary"
+  }, "atifa7747@gmail.com"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "btn btn-secondary",
+    onClick: handleDownloadResume
+  }, "Download PDF Resume"))), /*#__PURE__*/React.createElement("div", {
+    className: "container contact-section reveal"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "contact-layout"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "lead-intel-card"
+  }, /*#__PURE__*/React.createElement("h3", null, "What I can help with"), /*#__PURE__*/React.createElement("ul", null, /*#__PURE__*/React.createElement("li", null, "Breach & Attack Simulation (BAS)"), /*#__PURE__*/React.createElement("li", null, "Attack Surface Management (ASM)"), /*#__PURE__*/React.createElement("li", null, "Continuous Automated Red Teaming (CART)"), /*#__PURE__*/React.createElement("li", null, "SOC collaboration and MITRE ATT&CK reporting")), /*#__PURE__*/React.createElement("div", {
+    className: "lead-intel-meta"
+  }, /*#__PURE__*/React.createElement("span", null, "Phone: +91 88267 91078"), /*#__PURE__*/React.createElement("span", null, "Typical response time: within 24 hours"))), /*#__PURE__*/React.createElement("form", {
+    className: "contact-form",
+    onSubmit: handleContactSubmit
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      left: '-9999px',
+      opacity: 0
+    },
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    name: "website",
+    tabIndex: "-1",
+    autoComplete: "off"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "input-row"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    value: contactForm.name,
+    placeholder: "Your name",
+    onChange: event => setContactForm({
+      ...contactForm,
+      name: event.target.value
+    })
+  }), /*#__PURE__*/React.createElement("input", {
+    type: "email",
+    value: contactForm.email,
+    placeholder: "Email address",
+    onChange: event => setContactForm({
+      ...contactForm,
+      email: event.target.value
+    })
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "input-row"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    value: contactForm.company,
+    placeholder: "Company or organization",
+    onChange: event => setContactForm({
+      ...contactForm,
+      company: event.target.value
+    })
+  }), /*#__PURE__*/React.createElement("select", {
+    value: contactForm.projectType,
+    onChange: event => setContactForm({
+      ...contactForm,
+      projectType: event.target.value
+    })
+  }, /*#__PURE__*/React.createElement("option", null, "Breach & Attack Simulation"), /*#__PURE__*/React.createElement("option", null, "Attack Surface Management"), /*#__PURE__*/React.createElement("option", null, "Continuous Automated Red Teaming"), /*#__PURE__*/React.createElement("option", null, "Security Control Assessment"), /*#__PURE__*/React.createElement("option", null, "Other Security Need"))), /*#__PURE__*/React.createElement("textarea", {
+    rows: "4",
+    value: contactForm.message,
+    placeholder: "Tell me what you'd like to discuss...",
+    onChange: event => setContactForm({
+      ...contactForm,
+      message: event.target.value
+    })
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "contact-actions"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "submit",
+    className: "btn btn-primary",
+    disabled: isSending
+  }, isSending ? 'Sending...' : 'Send Message'), /*#__PURE__*/React.createElement("p", {
+    className: `form-status ${contactState}`
+  }, contactStatus))))), /*#__PURE__*/React.createElement("div", {
+    className: "container bottom-bar"
+  }, /*#__PURE__*/React.createElement("p", null, "\xA9 ", /*#__PURE__*/React.createElement("span", null, new Date().getFullYear()), " Mohammed Atif Ansari. All rights reserved."), /*#__PURE__*/React.createElement("div", {
+    className: "socials"
+  }, /*#__PURE__*/React.createElement("a", {
+    href: "https://www.linkedin.com/in/atif-ansari/",
+    target: "_blank",
+    rel: "noreferrer"
+  }, "LinkedIn"), /*#__PURE__*/React.createElement("a", {
+    href: "https://github.com/Atif-sudo/",
+    target: "_blank",
+    rel: "noreferrer"
+  }, "GitHub"), /*#__PURE__*/React.createElement("a", {
+    href: "mailto:atifa7747@gmail.com"
+  }, "Email"), /*#__PURE__*/React.createElement("a", {
+    href: "tel:+918826791078"
+  }, "+91 88267 91078")))), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: `back-to-top ${showBackToTop ? 'is-visible' : ''}`,
+    onClick: () => window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    }),
+    "aria-label": "Back to top"
+  }, "\u2191"));
 }
-
-const revealElements = document.querySelectorAll('.reveal');
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.15 });
-
-revealElements.forEach((element) => {
-  element.classList.add('visible');
-  revealObserver.observe(element);
-});
-
 const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(<PortfolioApp />);
+root.render(/*#__PURE__*/React.createElement(PortfolioApp, null));

@@ -5,7 +5,6 @@ import sqlite3
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib import error, request
 
 try:
     import mysql.connector
@@ -57,39 +56,6 @@ def build_mysql_config():
 
 load_env_file()
 
-PLACEHOLDER_OPENAI_KEY_VALUES = {
-    'your_api_key_here',
-    'your_api*****here',
-    'your_api_key',
-    'your_key_here',
-    'replace_me',
-    'changeme',
-}
-
-
-def has_valid_openai_key(value):
-    if value is None:
-        return False
-
-    cleaned = str(value).strip()
-    if not cleaned:
-        return False
-
-    normalized = cleaned.lower().replace('-', '').replace('_', '').replace(' ', '')
-    if normalized in {item.lower().replace('-', '').replace('_', '').replace(' ', '') for item in PLACEHOLDER_OPENAI_KEY_VALUES}:
-        return False
-
-    if cleaned.lower().startswith('your_'):
-        return False
-
-    return True
-
-
-OPENAI_API_KEY = (os.getenv('OPENAI_API_KEY') or '').strip()
-if not has_valid_openai_key(OPENAI_API_KEY):
-    OPENAI_API_KEY = ''
-OPENAI_MODEL = os.getenv('OPENAI_MODEL', 'gpt-4o-mini')
-OPENAI_BASE_URL = os.getenv('OPENAI_BASE_URL', 'https://api.openai.com/v1')
 MYSQL_CONFIG = build_mysql_config()
 
 
@@ -194,83 +160,7 @@ class PortfolioHandler(BaseHTTPRequestHandler):
             self._handle_contact_submission()
             return
 
-        if self.path != '/api/chat':
-            self._send_error(404, 'Not found')
-            return
-
-        content_length = int(self.headers.get('Content-Length', '0'))
-        raw_body = self.rfile.read(content_length)
-
-        try:
-            payload = json.loads(raw_body.decode('utf-8') or '{}')
-        except json.JSONDecodeError:
-            self._send_error(400, 'Invalid JSON payload')
-            return
-
-        message = str(payload.get('message', '')).strip()
-        if not message:
-            self._send_error(400, 'Message is required.')
-            return
-
-        if not OPENAI_API_KEY:
-            self._send_json({
-                'reply': 'The OpenAI API key is missing or still uses the placeholder value. Open https://platform.openai.com/account/api-keys, add your real key to the OPENAI_API_KEY field in .env, and restart the server.'
-            })
-            return
-
-        body = {
-            'model': OPENAI_MODEL,
-            'temperature': 0.7,
-            'messages': [
-                {
-                    'role': 'system',
-                    'content': 'You are Alex Carter, a web developer and UI designer. Respond as a helpful portfolio assistant for a professional website. Keep answers concise, confident, and relevant to design, web development, project work, and collaboration.'
-                },
-                {'role': 'user', 'content': message}
-            ]
-        }
-
-        api_url = f"{OPENAI_BASE_URL.rstrip('/')}/chat/completions"
-        api_request = request.Request(
-            api_url,
-            data=json.dumps(body).encode('utf-8'),
-            headers={
-                'Content-Type': 'application/json',
-                'Authorization': f'Bearer {OPENAI_API_KEY}'
-            },
-            method='POST'
-        )
-
-        try:
-            with request.urlopen(api_request, timeout=30) as response:
-                result = json.loads(response.read().decode('utf-8'))
-        except error.HTTPError as exc:
-            api_error = exc.read().decode('utf-8', errors='replace')
-            try:
-                parsed_error = json.loads(api_error)
-                detail = parsed_error.get('error', {}).get('message', api_error)
-            except json.JSONDecodeError:
-                detail = api_error
-
-            lower_detail = str(detail).lower()
-            if 'no credits remaining' in lower_detail or 'insufficient_quota' in lower_detail or 'billing' in lower_detail or 'quota' in lower_detail or exc.code == 429:
-                self._send_json({
-                    'reply': 'I am temporarily unavailable because the connected OpenAI account has no remaining credits. Add billing to continue using the assistant.'
-                })
-                return
-
-            self._send_json({'error': 'AI request failed.', 'details': detail}, status=500)
-            return
-        except Exception as exc:
-            self._send_json({'error': 'AI request failed.', 'details': str(exc)}, status=500)
-            return
-
-        reply = result.get('choices', [{}])[0].get('message', {}).get('content', '').strip()
-        if not reply:
-            self._send_json({'error': 'The model returned an empty response.'}, status=500)
-            return
-
-        self._send_json({'reply': reply})
+        self._send_error(404, 'Not found')
 
     def _handle_contact_submission(self):
         content_length = int(self.headers.get('Content-Length', '0'))

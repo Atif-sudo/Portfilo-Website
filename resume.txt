@@ -1,31 +1,42 @@
-Mohammad Atif Ansari
-Cybersecurity Analyst
+Mohammed Atif Ansari
+Cyber Security Analyst | Security Validation | BAS | ASM | CART
 
-Email: atifansari.security@gmail.com
-Location: Mumbai, India
-LinkedIn: https://www.linkedin.com
-GitHub: https://github.com
+Mumbai, Maharashtra, India
+Phone: +91 88267 91078
+Email: atifa7747@gmail.com
+LinkedIn: https://www.linkedin.com/in/atif-ansari/
+GitHub: https://github.com/Atif-sudo/
 
 Professional Summary
-Cybersecurity Analyst with 1.5 years of hands-on experience in Breach and Attack Simulation using Cymulate, validating security controls such as EDR, DLP, email security, proxy and web security for multiple clients, including banking and financial-services organizations. Also experienced in ASM, phishing-awareness simulations, client coordination and assessment reporting.
+Cyber Security Analyst with nearly 2 years of experience (November 2024 to present, including internship) in security validation using Cymulate, covering Breach and Attack Simulation (BAS), Attack Surface Management (ASM), and Continuous Automated Red Teaming (CART). Progressed from Cyber Security Intern to Analyst at DigitalTrack Solutions Pvt. Ltd. and now lead a Cymulate team supporting multiple clients. Validate Email Gateway, Web Gateway, WAF, EDR, and DLP controls, analyze testing activity logs with SOC teams in SIEM tools to confirm true and false positive detections, and work with stakeholders on policy tuning for not-prevented findings. Prepare quarterly Cymulate testing reports and map results to MITRE ATT&CK.
 
-Core Strengths
-- Breach and Attack Simulation using Cymulate
-- Security control validation for EDR, DLP, email, proxy and web security
-- ASM and phishing-awareness simulations
-- Client coordination and technical reporting
-- Growth into manual penetration testing across infrastructure, Active Directory, web apps and APIs
+Core Skills
+- Security Validation & Exposure: Breach and Attack Simulation (BAS), Attack Surface Management (ASM), Continuous Automated Red Teaming (CART), Security Control Validation, Exposure Management
+- Controls Validated: Email Gateway, Web Gateway, Web Application Firewall (WAF), Endpoint Detection and Response (EDR), Data Loss Prevention (DLP)
+- Detection & Log Analysis: SIEM Tools, Log Analysis, Detection Validation, True Positive / False Positive Analysis, SOC Collaboration
+- Frameworks: MITRE ATT&CK
+- Networking & Systems: TCP/IP, HTTP/HTTPS, Firewalls, Windows, Linux
+- Tools: Cymulate (BAS, ASM, CART), SIEM Tools
+- Leadership & Communication: Team Leadership, Stakeholder Management, Client Coordination, Security Reporting
 
 Education
-BCA — Indira Gandhi National Tribal University, Amarkantak
-MCA — Pondicherry University (Graduated in 2022)
+MCA — Pondicherry University, Puducherry, India | 2020 — 2022
+BCA — Indira Gandhi National Tribal University, Amarkantak, India | 2017 — 2020
 
-Experience
-Cybersecurity Analyst | Digital Track Solutions, Mumbai | 2024 — Present
-Perform Breach and Attack Simulation and validate security controls for banking and financial-services clients.
+Professional Experience
+Cyber Security Analyst | DigitalTrack Solutions Pvt. Ltd., Mumbai, India | December 2024 — Present
+- Lead a Cymulate team delivering security validation for multiple clients, covering assessment delivery, stakeholder communication, and follow-up on findings.
+- Perform security validation of Email Gateway, Web Gateway, WAF, EDR, and DLP controls using Cymulate, running Breach and Attack Simulation (BAS) campaigns to identify prevention and detection gaps.
+- Worked closely with the SOC team, who provided the activity logs generated during Cymulate testing, and analyzed them in SIEM tools to determine whether detections were true positives or false positives.
+- Coordinate with client stakeholders on not-prevented findings and work with security teams on policy tuning to close control gaps.
+- Prepare the quarterly QSB report based on Cymulate testing results, summarizing control validation outcomes and findings.
+- Use Cymulate Attack Surface Management (ASM) to discover external assets and exposures and prioritize findings for remediation.
+- Execute Continuous Automated Red Teaming (CART) to simulate attacker paths and assess exploitability.
+- Map simulation results to MITRE ATT&CK techniques to improve visibility of detection and prevention coverage.
+- Prepare reports and recommend hardening measures based on BAS and ASM results for technical and management stakeholders.
 
-Security Operations & Growth | 2022 — 2024
-Built exposure in ASM, phishing-awareness simulation, client reporting, and control validation workflows.
+Cyber Security Intern | DigitalTrack Solutions Pvt. Ltd., Mumbai, India | November 2024 — December 2024
+- Worked on the Cymulate platform to support security validation assessments.
 
-Career Focus
-Working toward deeper offensive-security capability in infrastructure, Active Directory, web applications, APIs and red-team execution.
+Certifications
+- Certified Red Team Analyst (CRTA) — CyberWarFare Labs
