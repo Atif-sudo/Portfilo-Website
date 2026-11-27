@@ -52,11 +52,11 @@ const workExperience = [{
   roles: [{
     period: 'Dec 2024 — Present',
     title: 'Cyber Security Analyst',
-    text: 'Leading a Cymulate team delivering BAS, ASM, and CART validation for multiple clients, coordinating with SOC teams on log analysis, and preparing quarterly QSB reports mapped to MITRE ATT&CK.'
+    highlights: ['Lead a Cymulate team delivering security validation for multiple clients, covering assessment delivery, stakeholder communication, and follow-up on findings.', 'Perform security validation of Email Gateway, Web Gateway, WAF, EDR, and DLP controls using Cymulate, running Breach and Attack Simulation (BAS) campaigns to identify prevention and detection gaps.', 'Work with the SOC team on Cymulate testing activity logs in SIEM tools to determine whether detections are true positives or false positives.', 'Coordinate with client stakeholders on not-prevented findings and work with security teams on policy tuning to close control gaps.', 'Prepare the quarterly QSB report based on Cymulate testing results, summarizing control validation outcomes and findings.', 'Use Cymulate Attack Surface Management (ASM) to discover external assets and exposures and prioritize findings for remediation.', 'Execute Continuous Automated Red Teaming (CART) to simulate attacker paths and assess exploitability.', 'Map simulation results to MITRE ATT&CK techniques to improve visibility of detection and prevention coverage.', 'Recommend hardening measures based on BAS and ASM results for technical and management stakeholders.']
   }, {
     period: 'Nov 2024 — Dec 2024',
     title: 'Cyber Security Intern',
-    text: 'Worked on the Cymulate platform supporting security validation assessments.'
+    highlights: ['Worked on the Cymulate platform to support security validation assessments.']
   }]
 }];
 const education = [{
@@ -473,6 +473,10 @@ function PortfolioApp() {
   const [feedbackStatus, setFeedbackStatus] = React.useState('');
   const [feedbackState, setFeedbackState] = React.useState('idle');
   const [isSendingFeedback, setIsSendingFeedback] = React.useState(false);
+  const [isAdminMode, setIsAdminMode] = React.useState(false);
+  const [adminToken, setAdminToken] = React.useState('');
+  const [adminTokenInput, setAdminTokenInput] = React.useState('');
+  const [adminError, setAdminError] = React.useState('');
   React.useEffect(() => {
     const hasCountedVisit = (() => {
       try {
@@ -506,6 +510,69 @@ function PortfolioApp() {
       })
       .catch(() => {});
   }, []);
+  React.useEffect(() => {
+    let params;
+    try {
+      params = new URLSearchParams(window.location.search);
+    } catch (error) {
+      return;
+    }
+    if (params.get('admin') !== '1') return;
+    setIsAdminMode(true);
+    try {
+      const storedToken = sessionStorage.getItem('adminToken');
+      if (storedToken) {
+        setAdminToken(storedToken);
+      }
+    } catch (error) {
+      // ignore storage errors
+    }
+  }, []);
+  const handleAdminUnlock = event => {
+    event.preventDefault();
+    const trimmed = adminTokenInput.trim();
+    if (!trimmed) return;
+    setAdminToken(trimmed);
+    setAdminError('');
+    try {
+      sessionStorage.setItem('adminToken', trimmed);
+    } catch (error) {
+      // ignore storage errors
+    }
+    setAdminTokenInput('');
+  };
+  const handleAdminLock = () => {
+    setAdminToken('');
+    try {
+      sessionStorage.removeItem('adminToken');
+    } catch (error) {
+      // ignore storage errors
+    }
+  };
+  const handleDeleteFeedback = async id => {
+    try {
+      const response = await fetch(`/api/feedback/${id}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${adminToken}` }
+      });
+      const data = await response.json();
+      if (response.status === 401) {
+        setAdminError('That admin token was rejected. Please re-enter it.');
+        handleAdminLock();
+        return;
+      }
+      if (!response.ok) {
+        setAdminError(data.error || 'Unable to delete that entry.');
+        return;
+      }
+      if (Array.isArray(data.items)) {
+        setFeedbackItems(data.items);
+      }
+      setAdminError('');
+    } catch (error) {
+      setAdminError('Network error while deleting.');
+    }
+  };
   const handleFeedbackSubmit = async event => {
     event.preventDefault();
     const cleanName = sanitizeForDisplay(feedbackForm.name).slice(0, 60);
@@ -950,10 +1017,37 @@ function PortfolioApp() {
     className: "feedback-list"
   }, feedbackItems.length === 0 ? /*#__PURE__*/React.createElement("p", {
     className: "feedback-empty"
-  }, "No feedback yet \u2014 be the first to leave a note.") : feedbackItems.map((item, index) => /*#__PURE__*/React.createElement("div", {
-    key: `${item.name}-${index}`,
+  }, "No feedback yet \u2014 be the first to leave a note.") : feedbackItems.map(item => /*#__PURE__*/React.createElement("div", {
+    key: item.id,
     className: "feedback-item"
-  }, /*#__PURE__*/React.createElement("p", null, item.message), /*#__PURE__*/React.createElement("span", null, item.name))))))), /*#__PURE__*/React.createElement("section", {
+  }, /*#__PURE__*/React.createElement("p", null, item.message), /*#__PURE__*/React.createElement("div", {
+    className: "feedback-item-footer"
+  }, /*#__PURE__*/React.createElement("span", null, item.name), isAdminMode && adminToken && /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "feedback-delete-btn",
+    onClick: () => handleDeleteFeedback(item.id)
+  }, "Delete")))), isAdminMode && /*#__PURE__*/React.createElement("div", {
+    className: "admin-panel"
+  }, adminToken ? /*#__PURE__*/React.createElement("div", {
+    className: "admin-status"
+  }, /*#__PURE__*/React.createElement("span", null, "Admin mode unlocked"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "feedback-delete-btn",
+    onClick: handleAdminLock
+  }, "Lock")) : /*#__PURE__*/React.createElement("form", {
+    className: "admin-unlock-form",
+    onSubmit: handleAdminUnlock
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "password",
+    value: adminTokenInput,
+    placeholder: "Admin token",
+    onChange: event => setAdminTokenInput(event.target.value)
+  }), /*#__PURE__*/React.createElement("button", {
+    type: "submit",
+    className: "btn btn-secondary"
+  }, "Unlock")), adminError && /*#__PURE__*/React.createElement("p", {
+    className: "form-status error"
+  }, adminError)))))), /*#__PURE__*/React.createElement("section", {
     id: "approach",
     className: "section muted"
   }, /*#__PURE__*/React.createElement("div", {
@@ -1017,7 +1111,11 @@ function PortfolioApp() {
       className: "timeline-indicator"
     }, isOpen ? '−' : '+'))), isOpen && /*#__PURE__*/React.createElement("div", {
       className: "timeline-content"
-    }, /*#__PURE__*/React.createElement("p", null, role.text)));
+    }, /*#__PURE__*/React.createElement("ul", {
+      className: "role-highlights"
+    }, role.highlights.map((highlight, hIndex) => /*#__PURE__*/React.createElement("li", {
+      key: hIndex
+    }, highlight)))));
   }))))))), /*#__PURE__*/React.createElement("section", {
     id: "education",
     className: "section"

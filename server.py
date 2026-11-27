@@ -1,3 +1,4 @@
+import hmac
 import json
 import mimetypes
 import os
@@ -30,6 +31,7 @@ RATE_LIMITS = {
     'contact': (60, 5),
     'feedback': (600, 3),
     'visit': (10, 1),
+    'admin': (300, 10),
 }
 _rate_limit_lock = threading.Lock()
 _rate_limit_history = {}
@@ -96,6 +98,7 @@ def build_mysql_config():
 
 load_env_file()
 
+ADMIN_TOKEN = (os.getenv('ADMIN_TOKEN') or '').strip()
 MYSQL_CONFIG = build_mysql_config()
 
 
@@ -280,21 +283,40 @@ def get_feedback_list(limit=20):
             connection = mysql.connector.connect(**MYSQL_CONFIG)
             cursor = connection.cursor()
             cursor.execute(
-                'SELECT name, message, created_at FROM feedback ORDER BY id DESC LIMIT %s',
+                'SELECT id, name, message, created_at FROM feedback ORDER BY id DESC LIMIT %s',
                 (limit,),
             )
             rows = cursor.fetchall()
             connection.close()
-            return [{'name': r[0], 'message': r[1], 'createdAt': str(r[2])} for r in rows]
+            return [{'id': r[0], 'name': r[1], 'message': r[2], 'createdAt': str(r[3])} for r in rows]
         except Exception as exc:
             print(f'MySQL feedback read failed: {exc}. Falling back to SQLite.', file=sys.stderr)
 
     with sqlite3.connect(DB_PATH) as conn:
         rows = conn.execute(
-            'SELECT name, message, created_at FROM feedback ORDER BY id DESC LIMIT ?',
+            'SELECT id, name, message, created_at FROM feedback ORDER BY id DESC LIMIT ?',
             (limit,),
         ).fetchall()
-    return [{'name': r[0], 'message': r[1], 'createdAt': str(r[2])} for r in rows]
+    return [{'id': r[0], 'name': r[1], 'message': r[2], 'createdAt': str(r[3])} for r in rows]
+
+
+def delete_feedback(feedback_id):
+    if MYSQL_CONFIG is not None:
+        try:
+            connection = mysql.connector.connect(**MYSQL_CONFIG)
+            cursor = connection.cursor()
+            cursor.execute('DELETE FROM feedback WHERE id = %s', (feedback_id,))
+            deleted = cursor.rowcount > 0
+            connection.commit()
+            connection.close()
+            return deleted
+        except Exception as exc:
+            print(f'MySQL feedback delete failed: {exc}. Falling back to SQLite.', file=sys.stderr)
+
+    with sqlite3.connect(DB_PATH) as conn:
+        cursor = conn.execute('DELETE FROM feedback WHERE id = ?', (feedback_id,))
+        conn.commit()
+        return cursor.rowcount > 0
 
 
 class PortfolioHandler(BaseHTTPRequestHandler):
@@ -306,6 +328,18 @@ class PortfolioHandler(BaseHTTPRequestHandler):
         if forwarded:
             return forwarded.split(',')[0].strip()
         return self.client_address[0]
+
+    def _is_admin_authorized(self):
+        # Fail closed: if no ADMIN_TOKEN is configured, admin actions are disabled entirely.
+        if not ADMIN_TOKEN:
+            return False
+
+        auth_header = self.headers.get('Authorization', '')
+        if not auth_header.startswith('Bearer '):
+            return False
+
+        supplied = auth_header[len('Bearer '):].strip()
+        return hmac.compare_digest(supplied, ADMIN_TOKEN)
 
     def do_GET(self):
         if self.path == '/api/health':
@@ -339,6 +373,13 @@ class PortfolioHandler(BaseHTTPRequestHandler):
         if self.path == '/api/feedback':
             self._handle_feedback_submission()
             return
+
+    def do_DELETE(self):
+        if self.path.startswith('/api/feedback/'):
+            self._handle_feedback_delete()
+            return
+
+        self._send_error(404, 'Not found')
 
         self._send_error(404, 'Not found')
 
@@ -445,6 +486,27 @@ class PortfolioHandler(BaseHTTPRequestHandler):
             return
 
         save_feedback(name, message)
+        self._send_json({'success': True, 'items': get_feedback_list()})
+
+    def _handle_feedback_delete(self):
+        if is_rate_limited('admin', self._client_ip()):
+            self._send_json({'error': 'Too many requests.'}, status=429)
+            return
+
+        if not self._is_admin_authorized():
+            self._send_json({'error': 'Unauthorized.'}, status=401)
+            return
+
+        id_part = self.path.split('/api/feedback/', 1)[1].split('?', 1)[0]
+        if not id_part.isdigit():
+            self._send_json({'error': 'Invalid feedback id.'}, status=400)
+            return
+
+        deleted = delete_feedback(int(id_part))
+        if not deleted:
+            self._send_json({'error': 'Feedback entry not found.'}, status=404)
+            return
+
         self._send_json({'success': True, 'items': get_feedback_list()})
 
     def _resolve_path(self, raw_path):

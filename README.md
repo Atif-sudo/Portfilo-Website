@@ -5,16 +5,21 @@
 A cybersecurity analyst portfolio covering Breach and Attack Simulation (BAS), Attack Surface Management (ASM), and Continuous Automated Red Teaming (CART), with a premium React-based frontend and a database-ready backend.
 
 ## Features
-- React UI (precompiled to plain JS, no in-browser Babel) covering About, Skills, Tools & Platforms, Security Work, Certifications, Experience, and Contact
+- React UI (precompiled to plain JS, no in-browser Babel) covering About, Skills, Tools & Platforms, Security Work, Certifications, Experience, Education, Feedback, and Contact
 - Original terminal-themed animations: cyber boot-sequence preloader, canvas matrix-rain, typing terminal readout, and a dot-matrix "Site Directory" reveal
-- Python backend exposing `/api/health` and `/api/contact`
-- MySQL-ready contact persistence with SQLite fallback for local development
+- A live visitor counter and a public Visitor Feedback wall (posts to the page instantly), both backed by the database
+- Password-protected admin mode (`?admin=1`) to delete feedback entries — visitors never see any admin controls
+- Python backend exposing `/api/health`, `/api/contact`, `/api/visitors`, and `/api/feedback`
+- MySQL-ready persistence with SQLite fallback for local development
 - Deployable to [Render](https://render.com) via the included `render.yaml`
 
 ## Local setup
 1. Copy `.env.example` to `.env`.
-2. Set MySQL values if you want to use MySQL instead of the SQLite fallback.
-3. Start the app:
+2. Generate an admin token and set it as `ADMIN_TOKEN` in `.env`:
+   `python -c "import secrets; print(secrets.token_urlsafe(32))"`
+   (leave it blank to disable admin actions entirely)
+3. Set MySQL values if you want to use MySQL instead of the SQLite fallback.
+4. Start the app:
 
    python server.py
 
@@ -44,6 +49,10 @@ The repo includes `render.yaml` for one-click deployment to [Render](https://ren
 1. Sign in to Render with GitHub.
 2. New + → Blueprint → select this repo.
 3. Render detects `render.yaml` and deploys a free web service running `python server.py`.
+4. In the service's Environment settings, add `ADMIN_TOKEN` with your own secret value (same command as above) so you can delete feedback entries in production. Never commit this value — it only goes in Render's dashboard and your local `.env`.
+
+## Admin mode
+Visit the site with `?admin=1` appended to the URL (e.g. `https://your-site.onrender.com/?admin=1`) and enter your `ADMIN_TOKEN` when prompted to reveal delete buttons on feedback entries. Regular visitors never see this UI, and the server rejects any delete request without the correct token.
 
 ## Notes
 - The server will use MySQL automatically when valid configuration is present.
