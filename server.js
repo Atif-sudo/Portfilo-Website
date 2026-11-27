@@ -20,6 +20,11 @@ function isEmailValid(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || '').trim());
 }
 
+const ALLOWED_STATIC_EXTENSIONS = new Set([
+  '.html', '.css', '.js', '.jpg', '.jpeg', '.png', '.gif',
+  '.svg', '.ico', '.webp', '.woff', '.woff2'
+]);
+
 function enforceRateLimit(ip, limitPerMinute = 20) {
   const now = Date.now();
   const windowMs = 60 * 1000;
@@ -57,6 +62,13 @@ app.post('/api/contact', (req, res) => {
     return res.status(429).json({ error: 'Too many contact attempts. Please try again later.' });
   }
 
+  const honeypot = sanitizeText(req.body?.website || '', 200);
+  if (honeypot) {
+    return res.status(200).json({
+      message: 'Your inquiry has been received successfully. I will get back to you soon.'
+    });
+  }
+
   const name = sanitizeText(req.body?.name || '', 80);
   const email = sanitizeText(req.body?.email || '', 120);
   const message = sanitizeText(req.body?.message || '', 1200);
@@ -82,7 +94,17 @@ app.post('/api/contact', (req, res) => {
   });
 });
 
-app.use(express.static(path.join(__dirname)));
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  if (req.path.startsWith('/api/') || req.path === '/') return next();
+  const ext = path.extname(req.path).toLowerCase();
+  if (!ALLOWED_STATIC_EXTENSIONS.has(ext)) {
+    return res.status(404).json({ error: 'Not found.' });
+  }
+  return next();
+});
+
+app.use(express.static(path.join(__dirname), { dotfiles: 'deny' }));
 
 app.get('*', (req, res) => {
   if (req.path.startsWith('/api/')) {

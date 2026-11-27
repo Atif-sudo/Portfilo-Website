@@ -441,7 +441,8 @@ function PortfolioApp() {
     email: '',
     company: '',
     projectType: 'Breach & Attack Simulation',
-    message: ''
+    message: '',
+    website: ''
   };
   const [contactForm, setContactForm] = React.useState(defaultContactForm);
   const [contactStatus, setContactStatus] = React.useState('');
@@ -579,7 +580,8 @@ function PortfolioApp() {
         body: JSON.stringify({
           name: cleanName,
           email: cleanEmail,
-          message: enrichedMessage
+          message: enrichedMessage,
+          website: contactForm.website
         })
       });
       const data = await response.json();
@@ -898,8 +900,13 @@ function PortfolioApp() {
   }, /*#__PURE__*/React.createElement("input", {
     type: "text",
     name: "website",
+    value: contactForm.website,
     tabIndex: "-1",
-    autoComplete: "off"
+    autoComplete: "off",
+    onChange: event => setContactForm({
+      ...contactForm,
+      website: event.target.value
+    })
   })), /*#__PURE__*/React.createElement("div", {
     className: "input-row"
   }, /*#__PURE__*/React.createElement("input", {

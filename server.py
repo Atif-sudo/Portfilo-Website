@@ -1,8 +1,11 @@
 import json
 import mimetypes
 import os
+import re
 import sqlite3
 import sys
+import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -14,6 +17,36 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent
 PORT = int(os.getenv('PORT', '3000'))
 DB_PATH = ROOT / 'portfolio.db'
+
+ALLOWED_STATIC_EXTENSIONS = {
+    '.html', '.css', '.js', '.jpg', '.jpeg', '.png', '.gif',
+    '.svg', '.ico', '.webp', '.woff', '.woff2',
+}
+
+MAX_CONTACT_BODY_BYTES = 10_000
+EMAIL_PATTERN = re.compile(r'^[^\s@]+@[^\s@]+\.[^\s@]+$')
+
+RATE_LIMIT_WINDOW_SECONDS = 60
+RATE_LIMIT_MAX_REQUESTS = 5
+_rate_limit_lock = threading.Lock()
+_rate_limit_history = {}
+
+
+def is_rate_limited(client_ip):
+    now = time.time()
+    with _rate_limit_lock:
+        history = [t for t in _rate_limit_history.get(client_ip, []) if now - t < RATE_LIMIT_WINDOW_SECONDS]
+        if len(history) >= RATE_LIMIT_MAX_REQUESTS:
+            _rate_limit_history[client_ip] = history
+            return True
+        history.append(now)
+        _rate_limit_history[client_ip] = history
+        return False
+
+
+def sanitize_text(value, max_length):
+    cleaned = re.sub(r'[\x00-\x1f\x7f<>]', '', str(value or ''))
+    return cleaned.strip()[:max_length]
 
 
 def load_env_file():
@@ -136,12 +169,11 @@ class PortfolioHandler(BaseHTTPRequestHandler):
     def log_message(self, format, *args):
         return
 
-    def do_OPTIONS(self):
-        self.send_response(200)
-        self.send_header('Access-Control-Allow-Origin', '*')
-        self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-        self.send_header('Access-Control-Allow-Headers', 'Content-Type')
-        self.end_headers()
+    def _client_ip(self):
+        forwarded = self.headers.get('X-Forwarded-For')
+        if forwarded:
+            return forwarded.split(',')[0].strip()
+        return self.client_address[0]
 
     def do_GET(self):
         if self.path == '/api/health':
@@ -163,21 +195,50 @@ class PortfolioHandler(BaseHTTPRequestHandler):
         self._send_error(404, 'Not found')
 
     def _handle_contact_submission(self):
-        content_length = int(self.headers.get('Content-Length', '0'))
+        if is_rate_limited(self._client_ip()):
+            self._send_json({'error': 'Too many requests. Please try again shortly.'}, status=429)
+            return
+
+        try:
+            content_length = int(self.headers.get('Content-Length', '0'))
+        except ValueError:
+            content_length = 0
+
+        if content_length <= 0 or content_length > MAX_CONTACT_BODY_BYTES:
+            self._send_error(413, 'Payload too large.')
+            return
+
         raw_body = self.rfile.read(content_length)
 
         try:
             payload = json.loads(raw_body.decode('utf-8') or '{}')
-        except json.JSONDecodeError:
+        except (json.JSONDecodeError, UnicodeDecodeError):
             self._send_json({'error': 'Invalid JSON payload.'}, status=400)
             return
 
-        name = str(payload.get('name', '')).strip()
-        email = str(payload.get('email', '')).strip()
-        message = str(payload.get('message', '')).strip()
+        if not isinstance(payload, dict):
+            self._send_json({'error': 'Invalid JSON payload.'}, status=400)
+            return
+
+        # Honeypot: real visitors never fill this hidden field, only bots do.
+        # Pretend success without saving anything, so bots don't learn they were caught.
+        if str(payload.get('website', '')).strip():
+            self._send_json({
+                'success': True,
+                'message': 'Thanks! Your message has been saved and I will get back to you soon.'
+            })
+            return
+
+        name = sanitize_text(payload.get('name', ''), 80)
+        email = sanitize_text(payload.get('email', ''), 120)
+        message = sanitize_text(payload.get('message', ''), 1200)
 
         if not name or not email or not message:
             self._send_json({'error': 'Name, email, and message are required.'}, status=400)
+            return
+
+        if not EMAIL_PATTERN.match(email):
+            self._send_json({'error': 'Please provide a valid email address.'}, status=400)
             return
 
         save_contact_message(name, email, message)
@@ -195,19 +256,36 @@ class PortfolioHandler(BaseHTTPRequestHandler):
         if safe_path.startswith('api/'):
             return None
 
+        if any(part.startswith('.') for part in safe_path.split('/')):
+            return None
+
         requested = (ROOT / safe_path).resolve()
         if ROOT not in requested.parents and requested != ROOT:
+            return None
+
+        if requested.suffix.lower() not in ALLOWED_STATIC_EXTENSIONS:
             return None
 
         if requested.exists() and requested.is_file():
             return requested
 
-        if requested.is_dir():
-            index_file = requested / 'index.html'
-            if index_file.exists():
-                return index_file
-
         return None
+
+    def _send_security_headers(self):
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('X-Frame-Options', 'DENY')
+        self.send_header('Referrer-Policy', 'strict-origin-when-cross-origin')
+        self.send_header('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
+        self.send_header('Strict-Transport-Security', 'max-age=63072000; includeSubDomains')
+        self.send_header(
+            'Content-Security-Policy',
+            "default-src 'self'; img-src 'self' https://fonts.gstatic.com https://images.unsplash.com data:; "
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com "
+            "https://cdnjs.cloudflare.com https://fonts.googleapis.com; "
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+            "font-src 'self' https://fonts.gstatic.com data:; connect-src 'self'; "
+            "object-src 'none'; base-uri 'self'; frame-ancestors 'none';"
+        )
 
     def _serve_file(self, file_path):
         mime_type, _ = mimetypes.guess_type(str(file_path))
@@ -223,6 +301,7 @@ class PortfolioHandler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header('Content-Type', mime_type)
         self.send_header('Content-Length', str(len(content)))
+        self._send_security_headers()
         self.end_headers()
         self.wfile.write(content)
 
@@ -231,13 +310,14 @@ class PortfolioHandler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
         self.send_header('Content-Length', str(len(body)))
-        self.send_header('Access-Control-Allow-Origin', '*')
+        self._send_security_headers()
         self.end_headers()
         self.wfile.write(body)
 
     def _send_error(self, status, message):
         self.send_response(status)
         self.send_header('Content-Type', 'text/plain; charset=utf-8')
+        self._send_security_headers()
         self.end_headers()
         self.wfile.write(message.encode('utf-8'))
 
