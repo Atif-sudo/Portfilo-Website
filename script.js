@@ -31,7 +31,7 @@ const projects = [{
   type: 'Breach & Attack Simulation',
   name: 'Cymulate BAS Validation',
   titleLines: ['BAS Control', 'Validation'],
-  text: 'Test whether enterprise security controls actually catch what they are supposed to, then work with the SOC team to confirm every finding before it goes in the report.',
+  text: 'Test whether security controls actually catch what they are supposed to for banking and capital-markets clients, then work with the SOC team to confirm every finding before it goes in the report.',
   accent: 'project-one'
 }, {
   type: 'Attack Surface Management',
@@ -52,7 +52,7 @@ const workExperience = [{
   roles: [{
     period: 'Dec 2024 — Present',
     title: 'Cyber Security Analyst',
-    highlights: ['Lead a Cymulate team delivering security validation for multiple clients, covering assessment delivery, stakeholder communication, and follow-up on findings.', 'Perform security validation of Email Gateway, Web Gateway, WAF, EDR, and DLP controls using Cymulate, running Breach and Attack Simulation (BAS) campaigns to identify prevention and detection gaps.', 'Work with the SOC team on Cymulate testing activity logs in SIEM tools to determine whether detections are true positives or false positives.', 'Coordinate with client stakeholders on not-prevented findings and work with security teams on policy tuning to close control gaps.', 'Prepare the quarterly QSB report based on Cymulate testing results, summarizing control validation outcomes and findings.', 'Use Cymulate Attack Surface Management (ASM) to discover external assets and exposures and prioritize findings for remediation.', 'Execute Continuous Automated Red Teaming (CART) to simulate attacker paths and assess exploitability.', 'Map simulation results to MITRE ATT&CK techniques to improve visibility of detection and prevention coverage.', 'Recommend hardening measures based on BAS and ASM results for technical and management stakeholders.']
+    highlights: ['Lead a Cymulate team delivering security validation for clients across banking and capital markets, covering assessment delivery, stakeholder communication, and follow-up on findings.', 'Perform security validation of Email Gateway, Web Gateway, WAF, EDR, and DLP controls using Cymulate, running Breach and Attack Simulation (BAS) campaigns to identify prevention and detection gaps.', 'Work with the SOC team on Cymulate testing activity logs in SIEM tools to determine whether detections are true positives or false positives.', 'Coordinate with client stakeholders on not-prevented findings and work with security teams on policy tuning to close control gaps.', 'Prepare the quarterly QSB report based on Cymulate testing results, summarizing control validation outcomes and findings.', 'Use Cymulate Attack Surface Management (ASM) to discover external assets and exposures and prioritize findings for remediation.', 'Execute Continuous Automated Red Teaming (CART) to simulate attacker paths and assess exploitability.', 'Map simulation results to MITRE ATT&CK techniques to improve visibility of detection and prevention coverage.', 'Recommend hardening measures based on BAS and ASM results for technical and management stakeholders.']
   }, {
     period: 'Nov 2024 — Dec 2024',
     title: 'Cyber Security Intern',
@@ -94,7 +94,7 @@ const processSteps = [{
   title: 'Close the loop',
   text: 'Work through remediation with stakeholders, then package the outcome into a report that is useful to both engineers and management.'
 }];
-const clientLogos = ['FinSecure', 'Aegis Bank', 'CrestID', 'IronGate', 'NorthStar', 'CyberOne'];
+const clientLogos = ['Public Sector Banking', 'Capital Markets', 'Institutional Equities', 'Retail & Corporate Banking'];
 const toolsPlatforms = [{
   name: 'Cymulate',
   text: 'BAS · ASM · CART platform'
@@ -802,7 +802,7 @@ function PortfolioApp() {
     className: "block text-cyan-300"
   }, "assessment work.")), /*#__PURE__*/React.createElement("p", {
     className: "lead mt-6 max-w-4xl text-base text-slate-300 sm:text-lg lg:text-[1.5rem]"
-  }, "I\u2019m Mohammed Atif Ansari, a Cyber Security Analyst based in Mumbai with nearly 2 years of experience leading Cymulate-based security validation \u2014 Breach and Attack Simulation (BAS), Attack Surface Management (ASM), and Continuous Automated Red Teaming (CART) \u2014 for multiple clients."), /*#__PURE__*/React.createElement("div", {
+  }, "I\u2019m Mohammed Atif Ansari, a Cyber Security Analyst based in Mumbai with nearly 2 years of experience leading Cymulate-based security validation \u2014 Breach and Attack Simulation (BAS), Attack Surface Management (ASM), and Continuous Automated Red Teaming (CART) \u2014 for clients across banking and capital markets."), /*#__PURE__*/React.createElement("div", {
     className: "hero-actions mt-8 flex flex-wrap items-center gap-4"
   }, /*#__PURE__*/React.createElement("a", {
     href: "#projects",
@@ -833,7 +833,7 @@ function PortfolioApp() {
     className: "container trust-wrap reveal mx-auto flex max-w-7xl flex-col gap-4 rounded-2xl border border-cyan-400/20 bg-slate-900/70 px-4 py-4 shadow-lg shadow-black/20 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8"
   }, /*#__PURE__*/React.createElement("p", {
     className: "text-[0.7rem] font-medium uppercase tracking-[0.16em] text-slate-300"
-  }, "Trusted by teams building with clarity"), /*#__PURE__*/React.createElement("div", {
+  }, "Security validation experience across"), /*#__PURE__*/React.createElement("div", {
     className: "logo-row flex flex-wrap items-center justify-start gap-2 sm:justify-end"
   }, clientLogos.map(logo => /*#__PURE__*/React.createElement("span", {
     key: logo,
@@ -851,7 +851,7 @@ function PortfolioApp() {
     className: "about-grid"
   }, /*#__PURE__*/React.createElement("div", {
     className: "about-copy reveal"
-  }, /*#__PURE__*/React.createElement("p", null, "I completed my BCA from Indira Gandhi National Tribal University, Amarkantak (2017-2020), followed by my MCA from Pondicherry University, Puducherry (2020-2022). I'm currently a Cyber Security Analyst at DigitalTrack Solutions Pvt. Ltd. in Mumbai, where I lead a Cymulate team delivering security validation for multiple clients."), /*#__PURE__*/React.createElement("p", null, "Day to day, that means running Cymulate campaigns, working closely with the SOC team to separate genuine gaps from noise, and turning the results into reporting that technical and management stakeholders can both act on. The full breakdown of what I validate and how is below.")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("p", null, "I completed my BCA from Indira Gandhi National Tribal University, Amarkantak (2017-2020), followed by my MCA from Pondicherry University, Puducherry (2020-2022). I'm currently a Cyber Security Analyst at DigitalTrack Solutions Pvt. Ltd. in Mumbai, where I lead a Cymulate team delivering security validation for clients across banking and capital markets."), /*#__PURE__*/React.createElement("p", null, "Day to day, that means running Cymulate campaigns, working closely with the SOC team to separate genuine gaps from noise, and turning the results into reporting that technical and management stakeholders can both act on. The full breakdown of what I validate and how is below.")), /*#__PURE__*/React.createElement("div", {
     className: "about-panel reveal"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "Based in"), /*#__PURE__*/React.createElement("strong", null, "Mumbai, India")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "Specialty"), /*#__PURE__*/React.createElement("strong", null, "Security Validation (BAS · ASM · CART)")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "Focus"), /*#__PURE__*/React.createElement("strong", null, "MITRE ATT&CK-Mapped Control Validation")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "Certification"), /*#__PURE__*/React.createElement("strong", null, "CRTA — CyberWarFare Labs")))))), /*#__PURE__*/React.createElement("section", {
     id: "skills",
