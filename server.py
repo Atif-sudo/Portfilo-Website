@@ -26,21 +26,28 @@ ALLOWED_STATIC_EXTENSIONS = {
 MAX_CONTACT_BODY_BYTES = 10_000
 EMAIL_PATTERN = re.compile(r'^[^\s@]+@[^\s@]+\.[^\s@]+$')
 
-RATE_LIMIT_WINDOW_SECONDS = 60
-RATE_LIMIT_MAX_REQUESTS = 5
+RATE_LIMITS = {
+    'contact': (60, 5),
+    'feedback': (600, 3),
+    'visit': (10, 1),
+}
 _rate_limit_lock = threading.Lock()
 _rate_limit_history = {}
 
+MAX_FEEDBACK_BODY_BYTES = 3_000
 
-def is_rate_limited(client_ip):
+
+def is_rate_limited(bucket, client_ip):
+    window_seconds, max_requests = RATE_LIMITS[bucket]
     now = time.time()
+    key = (bucket, client_ip)
     with _rate_limit_lock:
-        history = [t for t in _rate_limit_history.get(client_ip, []) if now - t < RATE_LIMIT_WINDOW_SECONDS]
-        if len(history) >= RATE_LIMIT_MAX_REQUESTS:
-            _rate_limit_history[client_ip] = history
+        history = [t for t in _rate_limit_history.get(key, []) if now - t < window_seconds]
+        if len(history) >= max_requests:
+            _rate_limit_history[key] = history
             return True
         history.append(now)
-        _rate_limit_history[client_ip] = history
+        _rate_limit_history[key] = history
         return False
 
 
@@ -120,6 +127,25 @@ def init_db():
                 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
                 '''
             )
+            cursor.execute(
+                '''
+                CREATE TABLE IF NOT EXISTS site_stats (
+                    id INT PRIMARY KEY,
+                    visitor_count INT NOT NULL DEFAULT 0
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+                '''
+            )
+            cursor.execute('INSERT IGNORE INTO site_stats (id, visitor_count) VALUES (1, 0)')
+            cursor.execute(
+                '''
+                CREATE TABLE IF NOT EXISTS feedback (
+                    id INT AUTO_INCREMENT PRIMARY KEY,
+                    name VARCHAR(80) NOT NULL,
+                    message VARCHAR(300) NOT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+                '''
+            )
             connection.close()
             return 'mysql'
         except Exception as exc:
@@ -132,6 +158,25 @@ def init_db():
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 name TEXT NOT NULL,
                 email TEXT NOT NULL,
+                message TEXT NOT NULL,
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            )
+            '''
+        )
+        conn.execute(
+            '''
+            CREATE TABLE IF NOT EXISTS site_stats (
+                id INTEGER PRIMARY KEY,
+                visitor_count INTEGER NOT NULL DEFAULT 0
+            )
+            '''
+        )
+        conn.execute('INSERT OR IGNORE INTO site_stats (id, visitor_count) VALUES (1, 0)')
+        conn.execute(
+            '''
+            CREATE TABLE IF NOT EXISTS feedback (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
                 message TEXT NOT NULL,
                 created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
             )
@@ -165,6 +210,93 @@ def save_contact_message(name, email, message):
     return True
 
 
+def increment_visitor_count():
+    if MYSQL_CONFIG is not None:
+        try:
+            connection = mysql.connector.connect(**MYSQL_CONFIG)
+            cursor = connection.cursor()
+            cursor.execute('UPDATE site_stats SET visitor_count = visitor_count + 1 WHERE id = 1')
+            connection.commit()
+            cursor.execute('SELECT visitor_count FROM site_stats WHERE id = 1')
+            row = cursor.fetchone()
+            connection.close()
+            if row is not None:
+                return row[0]
+        except Exception as exc:
+            print(f'MySQL visitor increment failed: {exc}. Falling back to SQLite.', file=sys.stderr)
+
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.execute('UPDATE site_stats SET visitor_count = visitor_count + 1 WHERE id = 1')
+        conn.commit()
+        row = conn.execute('SELECT visitor_count FROM site_stats WHERE id = 1').fetchone()
+    return row[0] if row else 0
+
+
+def get_visitor_count():
+    if MYSQL_CONFIG is not None:
+        try:
+            connection = mysql.connector.connect(**MYSQL_CONFIG)
+            cursor = connection.cursor()
+            cursor.execute('SELECT visitor_count FROM site_stats WHERE id = 1')
+            row = cursor.fetchone()
+            connection.close()
+            if row is not None:
+                return row[0]
+        except Exception as exc:
+            print(f'MySQL visitor read failed: {exc}. Falling back to SQLite.', file=sys.stderr)
+
+    with sqlite3.connect(DB_PATH) as conn:
+        row = conn.execute('SELECT visitor_count FROM site_stats WHERE id = 1').fetchone()
+    return row[0] if row else 0
+
+
+def save_feedback(name, message):
+    if MYSQL_CONFIG is not None:
+        try:
+            connection = mysql.connector.connect(**MYSQL_CONFIG)
+            cursor = connection.cursor()
+            cursor.execute(
+                'INSERT INTO feedback (name, message) VALUES (%s, %s)',
+                (name, message),
+            )
+            connection.commit()
+            connection.close()
+            return True
+        except Exception as exc:
+            print(f'MySQL feedback insert failed: {exc}. Falling back to SQLite.', file=sys.stderr)
+
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.execute(
+            'INSERT INTO feedback (name, message) VALUES (?, ?)',
+            (name, message),
+        )
+        conn.commit()
+    return True
+
+
+def get_feedback_list(limit=20):
+    if MYSQL_CONFIG is not None:
+        try:
+            connection = mysql.connector.connect(**MYSQL_CONFIG)
+            cursor = connection.cursor()
+            cursor.execute(
+                'SELECT name, message, created_at FROM feedback ORDER BY id DESC LIMIT %s',
+                (limit,),
+            )
+            rows = cursor.fetchall()
+            connection.close()
+            return [{'name': r[0], 'message': r[1], 'createdAt': str(r[2])} for r in rows]
+        except Exception as exc:
+            print(f'MySQL feedback read failed: {exc}. Falling back to SQLite.', file=sys.stderr)
+
+    with sqlite3.connect(DB_PATH) as conn:
+        rows = conn.execute(
+            'SELECT name, message, created_at FROM feedback ORDER BY id DESC LIMIT ?',
+            (limit,),
+        ).fetchall()
+    return [{'name': r[0], 'message': r[1], 'createdAt': str(r[2])} for r in rows]
+
+
 class PortfolioHandler(BaseHTTPRequestHandler):
     def log_message(self, format, *args):
         return
@@ -180,6 +312,14 @@ class PortfolioHandler(BaseHTTPRequestHandler):
             self._send_json({'status': 'ok', 'database': DB_STATUS})
             return
 
+        if self.path == '/api/visitors':
+            self._send_json({'count': get_visitor_count()})
+            return
+
+        if self.path == '/api/feedback':
+            self._send_json({'items': get_feedback_list()})
+            return
+
         file_path = self._resolve_path(self.path)
         if file_path is None:
             self._send_error(404, 'Not found')
@@ -192,10 +332,18 @@ class PortfolioHandler(BaseHTTPRequestHandler):
             self._handle_contact_submission()
             return
 
+        if self.path == '/api/visitors':
+            self._handle_visitor_increment()
+            return
+
+        if self.path == '/api/feedback':
+            self._handle_feedback_submission()
+            return
+
         self._send_error(404, 'Not found')
 
     def _handle_contact_submission(self):
-        if is_rate_limited(self._client_ip()):
+        if is_rate_limited('contact', self._client_ip()):
             self._send_json({'error': 'Too many requests. Please try again shortly.'}, status=429)
             return
 
@@ -246,6 +394,58 @@ class PortfolioHandler(BaseHTTPRequestHandler):
             'success': True,
             'message': 'Thanks! Your message has been saved and I will get back to you soon.'
         })
+
+    def _handle_visitor_increment(self):
+        if is_rate_limited('visit', self._client_ip()):
+            self._send_json({'count': get_visitor_count()})
+            return
+
+        self._send_json({'count': increment_visitor_count()})
+
+    def _handle_feedback_submission(self):
+        if is_rate_limited('feedback', self._client_ip()):
+            self._send_json({'error': 'Too many submissions. Please try again later.'}, status=429)
+            return
+
+        try:
+            content_length = int(self.headers.get('Content-Length', '0'))
+        except ValueError:
+            content_length = 0
+
+        if content_length <= 0 or content_length > MAX_FEEDBACK_BODY_BYTES:
+            self._send_error(413, 'Payload too large.')
+            return
+
+        raw_body = self.rfile.read(content_length)
+
+        try:
+            payload = json.loads(raw_body.decode('utf-8') or '{}')
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            self._send_json({'error': 'Invalid JSON payload.'}, status=400)
+            return
+
+        if not isinstance(payload, dict):
+            self._send_json({'error': 'Invalid JSON payload.'}, status=400)
+            return
+
+        # Honeypot: same pattern as the contact form.
+        if str(payload.get('website', '')).strip():
+            self._send_json({'success': True})
+            return
+
+        name = sanitize_text(payload.get('name', ''), 60)
+        message = sanitize_text(payload.get('message', ''), 280)
+
+        if not name or not message:
+            self._send_json({'error': 'Name and feedback message are required.'}, status=400)
+            return
+
+        if len(message) < 5:
+            self._send_json({'error': 'Please write a bit more feedback.'}, status=400)
+            return
+
+        save_feedback(name, message)
+        self._send_json({'success': True, 'items': get_feedback_list()})
 
     def _resolve_path(self, raw_path):
         path = raw_path.split('?', 1)[0]

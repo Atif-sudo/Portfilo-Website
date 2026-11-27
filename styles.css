@@ -1001,6 +1001,107 @@ button.btn {
   align-items: stretch;
 }
 
+.feedback-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.feedback-form {
+  display: grid;
+  gap: 1rem;
+  background: rgba(56, 198, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 1.5rem;
+}
+
+.feedback-form input,
+.feedback-form textarea {
+  width: 100%;
+  background: rgba(7, 18, 28, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--text);
+  padding: 1rem;
+  font-family: 'Consolas', 'Courier New', monospace;
+  resize: vertical;
+}
+
+.feedback-form input:focus,
+.feedback-form textarea:focus {
+  outline: 2px solid rgba(118, 228, 255, 0.4);
+  border-color: transparent;
+}
+
+.feedback-list {
+  display: grid;
+  gap: 1rem;
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 0.4rem;
+}
+
+.feedback-empty {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  padding: 1.5rem;
+  border: 1px dashed var(--border);
+  border-radius: 20px;
+  text-align: center;
+}
+
+.feedback-item {
+  background: rgba(56, 198, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 1.1rem 1.3rem;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.feedback-item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 198, 255, 0.3);
+}
+
+.feedback-item p {
+  color: var(--text);
+  line-height: 1.5;
+  margin-bottom: 0.5rem;
+}
+
+.feedback-item span {
+  display: block;
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-family: 'Consolas', 'Courier New', monospace;
+}
+
+.visitor-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-soft);
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 0.8rem;
+}
+
+.visitor-count strong {
+  color: var(--primary);
+}
+
+.visitor-count-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  display: inline-block;
+  box-shadow: 0 0 0 4px rgba(139, 224, 168, 0.18);
+}
+
 .lead-intel-card,
 .contact-form {
   background: rgba(255, 255, 255, 0.02);
@@ -1575,6 +1676,7 @@ button.btn {
   .projects-grid,
   .testimonial-grid,
   .contact-layout,
+  .feedback-layout,
   .timeline-item,
   .input-row,
   .trust-wrap {

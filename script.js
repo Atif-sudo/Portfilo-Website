@@ -46,21 +46,26 @@ const projects = [{
   text: 'Execute Continuous Automated Red Teaming to simulate attacker paths, assess exploitability, and map results to MITRE ATT&CK.',
   accent: 'project-three'
 }];
-const timeline = [{
-  period: 'Dec 2024 — Present',
-  title: 'Cyber Security Analyst',
-  text: 'Leading a Cymulate team at DigitalTrack Solutions Pvt. Ltd., Mumbai, delivering BAS, ASM, and CART validation for multiple clients, coordinating with SOC teams on log analysis, and preparing quarterly QSB reports mapped to MITRE ATT&CK.'
-}, {
-  period: 'Nov 2024 — Dec 2024',
-  title: 'Cyber Security Intern',
-  text: 'Worked on the Cymulate platform at DigitalTrack Solutions Pvt. Ltd., Mumbai, supporting security validation assessments.'
-}, {
+const workExperience = [{
+  company: 'DigitalTrack Solutions Pvt. Ltd.',
+  location: 'Mumbai, India',
+  roles: [{
+    period: 'Dec 2024 — Present',
+    title: 'Cyber Security Analyst',
+    text: 'Leading a Cymulate team delivering BAS, ASM, and CART validation for multiple clients, coordinating with SOC teams on log analysis, and preparing quarterly QSB reports mapped to MITRE ATT&CK.'
+  }, {
+    period: 'Nov 2024 — Dec 2024',
+    title: 'Cyber Security Intern',
+    text: 'Worked on the Cymulate platform supporting security validation assessments.'
+  }]
+}];
+const education = [{
   period: '2020 — 2022',
-  title: 'MCA — Pondicherry University',
+  degree: 'MCA — Pondicherry University',
   text: 'Completed my Master of Computer Applications at Pondicherry University, Puducherry.'
 }, {
   period: '2017 — 2020',
-  title: 'BCA — Indira Gandhi National Tribal University',
+  degree: 'BCA — Indira Gandhi National Tribal University',
   text: 'Completed my Bachelor of Computer Applications at Indira Gandhi National Tribal University, Amarkantak.'
 }];
 const testimonials = [{
@@ -304,9 +309,17 @@ const directoryEntries = [{
   label: 'Certifications',
   desc: 'Verified credentials in offensive security.'
 }, {
+  id: 'feedback',
+  label: 'Feedback',
+  desc: 'Leave a note that posts live on this page.'
+}, {
   id: 'experience',
   label: 'Experience',
-  desc: 'Academic and professional journey.'
+  desc: 'Professional roles at DigitalTrack Solutions.'
+}, {
+  id: 'education',
+  label: 'Education',
+  desc: 'Academic background and degrees.'
 }, {
   id: 'contact',
   label: 'Contact',
@@ -435,7 +448,8 @@ function PortfolioApp() {
   const [activeSection, setActiveSection] = React.useState('home');
   const [showBackToTop, setShowBackToTop] = React.useState(false);
   const [scrollProgress, setScrollProgress] = React.useState(0);
-  const [activeExperience, setActiveExperience] = React.useState(0);
+  const [activeWorkRole, setActiveWorkRole] = React.useState(0);
+  const [activeEducation, setActiveEducation] = React.useState(0);
   const defaultContactForm = {
     name: '',
     email: '',
@@ -448,6 +462,96 @@ function PortfolioApp() {
   const [contactStatus, setContactStatus] = React.useState('');
   const [contactState, setContactState] = React.useState('idle');
   const [isSending, setIsSending] = React.useState(false);
+  const [visitorCount, setVisitorCount] = React.useState(null);
+  const [feedbackItems, setFeedbackItems] = React.useState([]);
+  const defaultFeedbackForm = {
+    name: '',
+    message: '',
+    website: ''
+  };
+  const [feedbackForm, setFeedbackForm] = React.useState(defaultFeedbackForm);
+  const [feedbackStatus, setFeedbackStatus] = React.useState('');
+  const [feedbackState, setFeedbackState] = React.useState('idle');
+  const [isSendingFeedback, setIsSendingFeedback] = React.useState(false);
+  React.useEffect(() => {
+    const hasCountedVisit = (() => {
+      try {
+        return sessionStorage.getItem('siteVisitCounted') === '1';
+      } catch (error) {
+        return false;
+      }
+    })();
+
+    const method = hasCountedVisit ? 'GET' : 'POST';
+    fetch('/api/visitors', { method })
+      .then(response => response.json())
+      .then(data => {
+        if (typeof data.count === 'number') {
+          setVisitorCount(data.count);
+        }
+        try {
+          sessionStorage.setItem('siteVisitCounted', '1');
+        } catch (error) {
+          // ignore storage errors (private browsing, etc.)
+        }
+      })
+      .catch(() => {});
+
+    fetch('/api/feedback')
+      .then(response => response.json())
+      .then(data => {
+        if (Array.isArray(data.items)) {
+          setFeedbackItems(data.items);
+        }
+      })
+      .catch(() => {});
+  }, []);
+  const handleFeedbackSubmit = async event => {
+    event.preventDefault();
+    const cleanName = sanitizeForDisplay(feedbackForm.name).slice(0, 60);
+    const cleanMessage = sanitizeForDisplay(feedbackForm.message).slice(0, 280);
+
+    if (!cleanName || !cleanMessage) {
+      setFeedbackStatus('Please add your name and a short feedback message.');
+      setFeedbackState('error');
+      return;
+    }
+
+    if (cleanMessage.length < 5) {
+      setFeedbackStatus('Please write a bit more feedback.');
+      setFeedbackState('error');
+      return;
+    }
+
+    setIsSendingFeedback(true);
+    setFeedbackStatus('Posting your feedback...');
+    setFeedbackState('pending');
+
+    try {
+      const response = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: cleanName, message: cleanMessage, website: feedbackForm.website })
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || 'Unable to post your feedback right now.');
+      }
+
+      if (Array.isArray(data.items)) {
+        setFeedbackItems(data.items);
+      }
+      setFeedbackForm(defaultFeedbackForm);
+      setFeedbackStatus('Thanks for the feedback! It is now live on this page.');
+      setFeedbackState('success');
+    } catch (error) {
+      setFeedbackStatus(error.message || 'Something went wrong. Please try again.');
+      setFeedbackState('error');
+    } finally {
+      setIsSendingFeedback(false);
+    }
+  };
   React.useEffect(() => {
     const onScroll = () => {
       setShowBackToTop(window.scrollY > 420);
@@ -626,7 +730,7 @@ function PortfolioApp() {
     onClick: () => setMobileMenuOpen(value => !value)
   }, "\u2630"), /*#__PURE__*/React.createElement("nav", {
     className: `site-nav hidden items-center gap-5 sm:flex ${mobileMenuOpen ? 'is-open' : ''}`
-  }, ['about', 'skills', 'projects', 'approach', 'experience', 'contact'].map(item => /*#__PURE__*/React.createElement("a", {
+  }, ['about', 'skills', 'projects', 'feedback', 'approach', 'experience', 'education', 'contact'].map(item => /*#__PURE__*/React.createElement("a", {
     key: item,
     href: `#${item}`,
     className: `text-[0.72rem] font-medium uppercase tracking-[0.14em] text-slate-300 transition hover:text-white ${activeSection === item ? 'active text-white' : ''}`,
@@ -787,6 +891,69 @@ function PortfolioApp() {
     className: "stars",
     "aria-label": "5 star rating"
   }, "\u2605\u2605\u2605\u2605\u2605"), /*#__PURE__*/React.createElement("p", null, "\u201C", testimonial.quote, "\u201D"), /*#__PURE__*/React.createElement("footer", null, /*#__PURE__*/React.createElement("strong", null, testimonial.name), /*#__PURE__*/React.createElement("span", null, testimonial.role))))))), /*#__PURE__*/React.createElement("section", {
+    id: "feedback",
+    className: "section muted"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "container"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-heading reveal"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "eyebrow"
+  }, "Visitor Feedback"), /*#__PURE__*/React.createElement("h2", null, "Leave a note \u2014 it posts here instantly.")), /*#__PURE__*/React.createElement("div", {
+    className: "feedback-layout reveal"
+  }, /*#__PURE__*/React.createElement("form", {
+    className: "feedback-form",
+    onSubmit: handleFeedbackSubmit
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      position: 'absolute',
+      left: '-9999px',
+      opacity: 0
+    },
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    name: "website",
+    value: feedbackForm.website,
+    tabIndex: "-1",
+    autoComplete: "off",
+    onChange: event => setFeedbackForm({
+      ...feedbackForm,
+      website: event.target.value
+    })
+  })), /*#__PURE__*/React.createElement("input", {
+    type: "text",
+    value: feedbackForm.name,
+    placeholder: "Your name",
+    onChange: event => setFeedbackForm({
+      ...feedbackForm,
+      name: event.target.value
+    })
+  }), /*#__PURE__*/React.createElement("textarea", {
+    rows: "3",
+    value: feedbackForm.message,
+    placeholder: "Share feedback or a credibility note for this portfolio...",
+    maxLength: "280",
+    onChange: event => setFeedbackForm({
+      ...feedbackForm,
+      message: event.target.value
+    })
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "contact-actions"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "submit",
+    className: "btn btn-primary",
+    disabled: isSendingFeedback
+  }, isSendingFeedback ? 'Posting...' : 'Post Feedback'), /*#__PURE__*/React.createElement("p", {
+    className: `form-status ${feedbackState}`
+  }, feedbackStatus))), /*#__PURE__*/React.createElement("div", {
+    className: "feedback-list"
+  }, feedbackItems.length === 0 ? /*#__PURE__*/React.createElement("p", {
+    className: "feedback-empty"
+  }, "No feedback yet \u2014 be the first to leave a note.") : feedbackItems.map((item, index) => /*#__PURE__*/React.createElement("div", {
+    key: `${item.name}-${index}`,
+    className: "feedback-item"
+  }, /*#__PURE__*/React.createElement("p", null, item.message), /*#__PURE__*/React.createElement("span", null, item.name))))))), /*#__PURE__*/React.createElement("section", {
     id: "approach",
     className: "section muted"
   }, /*#__PURE__*/React.createElement("div", {
@@ -825,28 +992,63 @@ function PortfolioApp() {
     className: "section-heading reveal"
   }, /*#__PURE__*/React.createElement("p", {
     className: "eyebrow"
-  }, "Experience"), /*#__PURE__*/React.createElement("h2", null, "Academic and professional journey.")), /*#__PURE__*/React.createElement("div", {
+  }, "Work Experience"), /*#__PURE__*/React.createElement("h2", null, "Professional journey.")), /*#__PURE__*/React.createElement("div", {
     className: "timeline reveal"
-  }, timeline.map((item, index) => {
-    const isOpen = activeExperience === index;
+  }, workExperience.map(company => /*#__PURE__*/React.createElement("div", {
+    key: company.company,
+    className: "company-group"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "company-header"
+  }, /*#__PURE__*/React.createElement("h3", null, company.company), /*#__PURE__*/React.createElement("span", null, company.location)), company.roles.map((role, index) => {
+    const isOpen = activeWorkRole === index;
     return /*#__PURE__*/React.createElement("div", {
-      key: item.title,
+      key: role.title,
       className: `timeline-item ${isOpen ? 'is-open' : ''}`
     }, /*#__PURE__*/React.createElement("button", {
       type: "button",
       className: "timeline-toggle",
-      onClick: () => setActiveExperience(isOpen ? -1 : index),
+      onClick: () => setActiveWorkRole(isOpen ? -1 : index),
+      "aria-expanded": isOpen
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "time"
+    }, role.period), /*#__PURE__*/React.createElement("div", {
+      className: "timeline-header-copy"
+    }, /*#__PURE__*/React.createElement("h3", null, role.title), /*#__PURE__*/React.createElement("span", {
+      className: "timeline-indicator"
+    }, isOpen ? '−' : '+'))), isOpen && /*#__PURE__*/React.createElement("div", {
+      className: "timeline-content"
+    }, /*#__PURE__*/React.createElement("p", null, role.text)));
+  }))))))), /*#__PURE__*/React.createElement("section", {
+    id: "education",
+    className: "section"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "container"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-heading reveal"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "eyebrow"
+  }, "Education"), /*#__PURE__*/React.createElement("h2", null, "Academic background.")), /*#__PURE__*/React.createElement("div", {
+    className: "timeline reveal"
+  }, education.map((item, index) => {
+    const isOpen = activeEducation === index;
+    return /*#__PURE__*/React.createElement("div", {
+      key: item.degree,
+      className: `timeline-item ${isOpen ? 'is-open' : ''}`
+    }, /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      className: "timeline-toggle",
+      onClick: () => setActiveEducation(isOpen ? -1 : index),
       "aria-expanded": isOpen
     }, /*#__PURE__*/React.createElement("div", {
       className: "time"
     }, item.period), /*#__PURE__*/React.createElement("div", {
       className: "timeline-header-copy"
-    }, /*#__PURE__*/React.createElement("h3", null, item.title), /*#__PURE__*/React.createElement("span", {
+    }, /*#__PURE__*/React.createElement("h3", null, item.degree), /*#__PURE__*/React.createElement("span", {
       className: "timeline-indicator"
     }, isOpen ? '−' : '+'))), isOpen && /*#__PURE__*/React.createElement("div", {
       className: "timeline-content"
     }, /*#__PURE__*/React.createElement("p", null, item.text)));
-  }))))), /*#__PURE__*/React.createElement("section", {
+  })))), /*#__PURE__*/React.createElement("section", {
     id: "certifications",
     className: "section"
   }, /*#__PURE__*/React.createElement("div", {
@@ -959,7 +1161,11 @@ function PortfolioApp() {
     className: `form-status ${contactState}`
   }, contactStatus))))), /*#__PURE__*/React.createElement("div", {
     className: "container bottom-bar"
-  }, /*#__PURE__*/React.createElement("p", null, "\xA9 ", /*#__PURE__*/React.createElement("span", null, new Date().getFullYear()), " Mohammed Atif Ansari. All rights reserved."), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("p", null, "\xA9 ", /*#__PURE__*/React.createElement("span", null, new Date().getFullYear()), " Mohammed Atif Ansari. All rights reserved."), visitorCount !== null && /*#__PURE__*/React.createElement("p", {
+    className: "visitor-count"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "visitor-count-dot"
+  }), "Visitors: ", /*#__PURE__*/React.createElement("strong", null, visitorCount.toLocaleString())), /*#__PURE__*/React.createElement("div", {
     className: "socials"
   }, /*#__PURE__*/React.createElement("a", {
     href: "https://www.linkedin.com/in/atif-ansari/",
