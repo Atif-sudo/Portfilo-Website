@@ -675,7 +675,7 @@ function PortfolioApp() {
     doc.text('Profile', margin, 170);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(11);
-    const profile = 'Cyber Security Analyst with nearly 2 years of experience in security validation using Cymulate, covering Breach and Attack Simulation (BAS), Attack Surface Management (ASM), and Continuous Automated Red Teaming (CART). Lead a Cymulate team supporting multiple clients, validate Email Gateway, Web Gateway, WAF, EDR, and DLP controls, and map results to MITRE ATT&CK.';
+    const profile = 'Cyber Security Analyst with nearly 2 years of experience in security validation using Cymulate, covering Breach and Attack Simulation (BAS), Attack Surface Management (ASM), and Continuous Automated Red Teaming (CART). Lead a Cymulate team supporting clients across banking and capital markets, validate Email Gateway, Web Gateway, WAF, EDR, and DLP controls, and map results to MITRE ATT&CK.';
     const profileLines = doc.splitTextToSize(profile, pageWidth - margin * 2);
     doc.text(profileLines, margin, 192);
     doc.setFont('helvetica', 'bold');

@@ -8,7 +8,7 @@ LinkedIn: https://www.linkedin.com/in/atif-ansari/
 GitHub: https://github.com/Atif-sudo/
 
 Professional Summary
-Cyber Security Analyst with nearly 2 years of experience (November 2024 to present, including internship) in security validation using Cymulate, covering Breach and Attack Simulation (BAS), Attack Surface Management (ASM), and Continuous Automated Red Teaming (CART). Progressed from Cyber Security Intern to Analyst at DigitalTrack Solutions Pvt. Ltd. and now lead a Cymulate team supporting multiple clients. Validate Email Gateway, Web Gateway, WAF, EDR, and DLP controls, analyze testing activity logs with SOC teams in SIEM tools to confirm true and false positive detections, and work with stakeholders on policy tuning for not-prevented findings. Prepare quarterly Cymulate testing reports and map results to MITRE ATT&CK.
+Cyber Security Analyst with nearly 2 years of experience (November 2024 to present, including internship) in security validation using Cymulate, covering Breach and Attack Simulation (BAS), Attack Surface Management (ASM), and Continuous Automated Red Teaming (CART). Progressed from Cyber Security Intern to Analyst at DigitalTrack Solutions Pvt. Ltd. and now lead a Cymulate team supporting clients across banking and capital markets. Validate Email Gateway, Web Gateway, WAF, EDR, and DLP controls, analyze testing activity logs with SOC teams in SIEM tools to confirm true and false positive detections, and work with stakeholders on policy tuning for not-prevented findings. Prepare quarterly Cymulate testing reports and map results to MITRE ATT&CK.
 
 Core Skills
 - Security Validation & Exposure: Breach and Attack Simulation (BAS), Attack Surface Management (ASM), Continuous Automated Red Teaming (CART), Security Control Validation, Exposure Management
@@ -25,7 +25,7 @@ BCA — Indira Gandhi National Tribal University, Amarkantak, India | 2017 — 2
 
 Professional Experience
 Cyber Security Analyst | DigitalTrack Solutions Pvt. Ltd., Mumbai, India | December 2024 — Present
-- Lead a Cymulate team delivering security validation for multiple clients, covering assessment delivery, stakeholder communication, and follow-up on findings.
+- Lead a Cymulate team delivering security validation for clients across banking and capital markets, covering assessment delivery, stakeholder communication, and follow-up on findings.
 - Perform security validation of Email Gateway, Web Gateway, WAF, EDR, and DLP controls using Cymulate, running Breach and Attack Simulation (BAS) campaigns to identify prevention and detection gaps.
 - Worked closely with the SOC team, who provided the activity logs generated during Cymulate testing, and analyzed them in SIEM tools to determine whether detections were true positives or false positives.
 - Coordinate with client stakeholders on not-prevented findings and work with security teams on policy tuning to close control gaps.
