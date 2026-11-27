@@ -31,7 +31,7 @@ const projects = [{
   type: 'Breach & Attack Simulation',
   name: 'Cymulate BAS Validation',
   titleLines: ['BAS Control', 'Validation'],
-  text: 'Run BAS campaigns against Email Gateway, Web Gateway, WAF, EDR, and DLP controls, then work with SOC teams to confirm true/false positive detections in SIEM.',
+  text: 'Test whether enterprise security controls actually catch what they are supposed to, then work with the SOC team to confirm every finding before it goes in the report.',
   accent: 'project-one'
 }, {
   type: 'Attack Surface Management',
@@ -83,36 +83,16 @@ const testimonials = [{
 }];
 const processSteps = [{
   step: '01',
-  title: 'Validate with BAS, ASM & CART',
-  text: 'Run Cymulate campaigns against Email Gateway, Web Gateway, WAF, EDR, and DLP controls, and map the external attack surface.'
+  title: 'Run the simulation',
+  text: 'Kick off a Cymulate campaign against the client environment, from internal control checks to external attack-surface discovery.'
 }, {
   step: '02',
-  title: 'Confirm detections with SOC',
-  text: 'Work with SOC teams to analyze testing activity logs in SIEM tools and confirm true positive vs. false positive detections.'
+  title: 'Separate signal from noise',
+  text: "Not every flagged finding is real. I pair up with the SOC team to check what the testing actually triggered before calling anything a gap."
 }, {
   step: '03',
-  title: 'Tune, map & report',
-  text: 'Coordinate with stakeholders on policy tuning for not-prevented findings, map results to MITRE ATT&CK, and deliver quarterly QSB reports.'
-}];
-const trustMetrics = [{
-  label: 'Controls Validated',
-  value: 'Email Gateway + Web Gateway + WAF + EDR + DLP'
-}, {
-  label: 'Validation Scope',
-  value: 'BAS · ASM · CART'
-}, {
-  label: 'Reporting Cadence',
-  value: 'Quarterly QSB reports mapped to MITRE ATT&CK'
-}];
-const faqItems = [{
-  question: 'What do you specialize in?',
-  answer: 'I specialize in Cymulate-based security validation, covering Breach and Attack Simulation (BAS), Attack Surface Management (ASM), and Continuous Automated Red Teaming (CART).'
-}, {
-  question: 'Which controls do you validate?',
-  answer: 'I validate Email Gateway, Web Gateway, Web Application Firewall (WAF), Endpoint Detection and Response (EDR), and Data Loss Prevention (DLP) controls.'
-}, {
-  question: 'How do you confirm findings are accurate?',
-  answer: 'I work with SOC teams to analyze testing activity logs in SIEM tools, confirm true positive versus false positive detections, and coordinate on policy tuning for not-prevented findings.'
+  title: 'Close the loop',
+  text: 'Work through remediation with stakeholders, then package the outcome into a report that is useful to both engineers and management.'
 }];
 const clientLogos = ['FinSecure', 'Aegis Bank', 'CrestID', 'IronGate', 'NorthStar', 'CyberOne'];
 const toolsPlatforms = [{
@@ -871,7 +851,7 @@ function PortfolioApp() {
     className: "about-grid"
   }, /*#__PURE__*/React.createElement("div", {
     className: "about-copy reveal"
-  }, /*#__PURE__*/React.createElement("p", null, "I completed my BCA from Indira Gandhi National Tribal University, Amarkantak (2017-2020), followed by my MCA from Pondicherry University, Puducherry (2020-2022). I'm currently a Cyber Security Analyst at DigitalTrack Solutions Pvt. Ltd. in Mumbai, where I lead a Cymulate team delivering security validation for multiple clients."), /*#__PURE__*/React.createElement("p", null, "My work centers on Cymulate-based security validation — Breach and Attack Simulation (BAS), Attack Surface Management (ASM), and Continuous Automated Red Teaming (CART) — validating Email Gateway, Web Gateway, WAF, EDR, and DLP controls. I work with SOC teams to analyze testing activity logs in SIEM tools, confirm true/false positive detections, coordinate with stakeholders on policy tuning, and map results to MITRE ATT&CK in quarterly QSB reports.")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("p", null, "I completed my BCA from Indira Gandhi National Tribal University, Amarkantak (2017-2020), followed by my MCA from Pondicherry University, Puducherry (2020-2022). I'm currently a Cyber Security Analyst at DigitalTrack Solutions Pvt. Ltd. in Mumbai, where I lead a Cymulate team delivering security validation for multiple clients."), /*#__PURE__*/React.createElement("p", null, "Day to day, that means running Cymulate campaigns, working closely with the SOC team to separate genuine gaps from noise, and turning the results into reporting that technical and management stakeholders can both act on. The full breakdown of what I validate and how is below.")), /*#__PURE__*/React.createElement("div", {
     className: "about-panel reveal"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "Based in"), /*#__PURE__*/React.createElement("strong", null, "Mumbai, India")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "Specialty"), /*#__PURE__*/React.createElement("strong", null, "Security Validation (BAS · ASM · CART)")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "Focus"), /*#__PURE__*/React.createElement("strong", null, "MITRE ATT&CK-Mapped Control Validation")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", null, "Certification"), /*#__PURE__*/React.createElement("strong", null, "CRTA — CyberWarFare Labs")))))), /*#__PURE__*/React.createElement("section", {
     id: "skills",
@@ -924,23 +904,6 @@ function PortfolioApp() {
   }, line, index < project.titleLines.length - 1 && /*#__PURE__*/React.createElement("br", null))) : project.name), /*#__PURE__*/React.createElement("p", null, project.text), /*#__PURE__*/React.createElement("a", {
     href: "#contact"
   }, "Case Study"))))))), /*#__PURE__*/React.createElement("section", {
-    id: "evidence",
-    className: "section muted"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "container"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "section-heading reveal"
-  }, /*#__PURE__*/React.createElement("p", {
-    className: "eyebrow"
-  }, "Evidence"), /*#__PURE__*/React.createElement("h2", null, "Clear signals of operational value and reliability.")), /*#__PURE__*/React.createElement("div", {
-    className: "testimonial-grid"
-  }, trustMetrics.map(item => /*#__PURE__*/React.createElement("div", {
-    key: item.label,
-    className: "testimonial-card reveal"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "stars",
-    "aria-label": "Trust metric"
-  }, "\u25C6"), /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("strong", null, item.label)), /*#__PURE__*/React.createElement("footer", null, /*#__PURE__*/React.createElement("span", null, item.value))))))), /*#__PURE__*/React.createElement("section", {
     id: "testimonials",
     className: "section"
   }, /*#__PURE__*/React.createElement("div", {
@@ -1064,20 +1027,6 @@ function PortfolioApp() {
   }, /*#__PURE__*/React.createElement("span", {
     className: "step-number"
   }, step.step), /*#__PURE__*/React.createElement("h3", null, step.title), /*#__PURE__*/React.createElement("p", null, step.text)))))), /*#__PURE__*/React.createElement("section", {
-    id: "faq",
-    className: "section"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "container"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "section-heading reveal"
-  }, /*#__PURE__*/React.createElement("p", {
-    className: "eyebrow"
-  }, "FAQ"), /*#__PURE__*/React.createElement("h2", null, "Questions teams often ask before starting a security engagement.")), /*#__PURE__*/React.createElement("div", {
-    className: "faq-list"
-  }, faqItems.map(item => /*#__PURE__*/React.createElement("div", {
-    key: item.question,
-    className: "faq-item reveal"
-  }, /*#__PURE__*/React.createElement("h3", null, item.question), /*#__PURE__*/React.createElement("p", null, item.answer)))))), /*#__PURE__*/React.createElement("section", {
     id: "experience",
     className: "section muted"
   }, /*#__PURE__*/React.createElement("div", {
